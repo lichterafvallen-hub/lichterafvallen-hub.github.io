@@ -415,13 +415,25 @@
     const zet = () => { const h = helft(); if (h > 0) { while (pos >= h) pos -= h; while (pos < 0) pos += h; } spoor.style.transform = "translate3d(" + (-pos).toFixed(2) + "px,0,0)"; };
     const schuif = (r) => { stilTot = performance.now() + 2500; tween = { van: pos, naar: pos + r * stapB(), t0: performance.now() }; };
     terug.onclick = () => schuif(-1); verder.onclick = () => schuif(1);
-    kp.addEventListener("touchstart", (e) => { vinger = true; tween = null; sx = e.touches[0].clientX; sp = pos; }, { passive: true });
-    kp.addEventListener("touchmove", (e) => { if (vinger) { pos = sp - (e.touches[0].clientX - sx); zet(); } }, { passive: true });
-    kp.addEventListener("touchend", () => { vinger = false; stilTot = performance.now() + 1500; }, { passive: true });
-    kp.addEventListener("mouseenter", () => { vinger = true; }); kp.addEventListener("mouseleave", () => { vinger = false; });
+    /* slepen (vinger én muis) met uitlopen na loslaten; zijwaarts vegen op een touchpad werkt ook */
+    let vel = 0, lx = 0, lt = 0, muisSleept = false, bewogen = 0, muisErop = false;
+    const meet = (x) => { const n = performance.now(), d = n - lt; if (d > 0) vel = vel * .6 + (-(x - lx) / d) * .4; lx = x; lt = n; };
+    kp.addEventListener("touchstart", (e) => { vinger = true; tween = null; vel = 0; sx = lx = e.touches[0].clientX; lt = performance.now(); sp = pos; }, { passive: true });
+    kp.addEventListener("touchmove", (e) => { if (vinger) { const x = e.touches[0].clientX; pos = sp - (x - sx); meet(x); zet(); } }, { passive: true });
+    kp.addEventListener("touchend", () => { vinger = false; if (performance.now() - lt > 80) vel = 0; stilTot = performance.now() + 1500; }, { passive: true });
+    kp.querySelectorAll("img").forEach((im) => im.setAttribute("draggable", "false"));
+    kp.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button !== 0) return; muisSleept = true; bewogen = 0; tween = null; vel = 0; sx = lx = e.clientX; lt = performance.now(); sp = pos; kp.classList.add("sleept"); });
+    addEventListener("pointermove", (e) => { if (!muisSleept) return; bewogen = Math.max(bewogen, Math.abs(e.clientX - sx)); pos = sp - (e.clientX - sx); meet(e.clientX); zet(); });
+    addEventListener("pointerup", () => { if (!muisSleept) return; muisSleept = false; kp.classList.remove("sleept"); if (performance.now() - lt > 80) vel = 0; stilTot = performance.now() + 1500; });
+    /* na slepen geen per-ongeluk-klik op een plan */
+    kp.addEventListener("click", (e) => { if (bewogen > 6) { e.preventDefault(); e.stopPropagation(); bewogen = 0; } }, true);
+    kp.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); tween = null; vel = 0; pos += e.deltaX; zet(); stilTot = performance.now() + 1500; }, { passive: false });
+    kp.addEventListener("mouseenter", () => { muisErop = true; }); kp.addEventListener("mouseleave", () => { muisErop = false; });
     const lus = (t) => { const dt = vorige ? Math.min(50, t - vorige) : 16; vorige = t;
+      const stil = vinger || muisSleept;
       if (tween) { const k = Math.min(1, (t - tween.t0) / 450), e = 1 - Math.pow(1 - k, 3); pos = tween.van + (tween.naar - tween.van) * e; if (k >= 1) tween = null; zet(); }
-      else if (!vinger && t > stilTot && !document.hidden) { pos += dt * .035; zet(); }
+      else if (!stil && Math.abs(vel) > .02) { pos += vel * dt; vel *= Math.pow(.94, dt / 16); zet(); stilTot = t + 1500; }
+      else if (!stil && !muisErop && t > stilTot && !document.hidden) { vel = 0; pos += dt * .035; zet(); }
       requestAnimationFrame(lus); };
     zet(); requestAnimationFrame(lus);
   });
