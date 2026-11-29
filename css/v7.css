@@ -1390,3 +1390,8 @@ footer{margin-top:0!important}
   #gratis .plan{animation:none!important}
 }
 @media (prefers-reduced-motion:reduce){.pill::before{display:none}.rv,.plan,.ul-item,.vraag,.route,.pfoto img,.vr-img img,.ul-img img{animation:none!important}}
+/* telefoon: echte video die met de scroll meeloopt; alleen het laatste beeld (met de druppelrand) staat op het canvas */
+.m3-beeld .m3-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;background:transparent}
+.m3.vidm.klaar .m3-vid{opacity:1}
+.m3.vidm .m3-beeld canvas{opacity:0!important}
+.m3.vidm.eind .m3-beeld canvas{opacity:1!important}

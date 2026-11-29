@@ -90,7 +90,7 @@
     const A = mob && ds.nm ? +ds.am : +ds.a || 0, B = mob && ds.nm ? +ds.bm : +ds.b || 0;
     const pin = scrub.querySelector(".m3-pin");
     const cv = scrub.querySelector("canvas"), ctx = cv.getContext("2d"), regels = scrub.querySelectorAll(".m3-r");
-    const beelden = [], klaarB = []; let laatste = -1, getekend = -1, raf3 = 0;
+    const beelden = [], klaarB = []; let laatste = -1, getekend = -1, raf3 = 0, tekenV = null;
     const strookIm = new Image(); { const s0 = scrub.querySelector(".m3-strook"); if (s0) strookIm.src = s0.getAttribute("src"); }
     const naam = (i) => map + "f" + String(i + 1).padStart(3, "0") + ".webp?v=4";
     /* één scherp beeldje per keer (geen overvloeien: dat werd wazig), alleen beeldjes die helemaal klaar zijn */
@@ -120,7 +120,7 @@
     /* snel overslaan of terugspringen: meteen naar het juiste beeldje, niet alle beeldjes razendsnel afspelen (dat flikkert) */
     const lus = () => { raf3 = 0; const rr = scrub.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > innerHeight) nu = doel; else nu += (doel - nu) * .35; if (Math.abs(doel - nu) < .02) nu = doel;
       const i = Math.min(N - 1, Math.max(0, Math.round(nu)));
-      if (i !== laatste) { teken(i); laatste = i; }
+      if (i !== laatste) { if (tekenV) tekenV(i); else teken(i); laatste = i; }
       if (nu !== doel) raf3 = requestAnimationFrame(lus); };
     /* de video loopt precies 1-op-1 met de scroll mee, in zijn echte tempo: eerst de volle schaal, dan omhoog, dan de explosie met splash.
        Geen stilstand en geen naloop: aan het eind van het vaste stuk is ook de video op zijn eind. Tekst wisselt op het moment van de explosie. */
@@ -163,7 +163,28 @@
       let aantalK = 0;
       const laad = (i) => { const im = new Image(); im.decoding = "async"; im.src = naam(i); const ok = () => { klaarB[i] = true; if (++aantalK === N) scrub.dispatchEvent(new Event("geladen")); if (Math.abs(i - Math.round(nu)) < Math.abs(getekend - Math.round(nu)) || getekend < 0) { laatste = -1; if (!raf3) raf3 = requestAnimationFrame(lus); } };
         im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); }; beelden[i] = im; };
-      const start = () => { for (let i = 0; i < N; i++) laad(i); addEventListener("scroll", upd3r, { passive: true }); upd3(); };
+      /* telefoon: één echte video die met de scroll meeloopt (een iPhone kan geen 153 losse foto's vasthouden: dan hapert en vervaagt hij).
+         Alleen het laatste beeld laden we als foto, zodat de druppels daar precies aan hangen. */
+      const vidSrc = mob && ds.vid;
+      let vid = null;
+      if (vidSrc) {
+        vid = document.createElement("video"); vid.className = "m3-vid"; vid.muted = true; vid.defaultMuted = true; vid.playsInline = true;
+        vid.setAttribute("muted", ""); vid.setAttribute("playsinline", ""); vid.setAttribute("aria-hidden", "true"); vid.preload = "auto";
+        cv.parentNode.insertBefore(vid, cv); scrub.classList.add("vidm");
+        let wilT = 0;
+        const zoek = () => { if (vid.readyState < 1 || vid.seeking) return; if (Math.abs(vid.currentTime - wilT) > .02) vid.currentTime = wilT; };
+        vid.addEventListener("seeked", zoek); vid.addEventListener("loadedmetadata", zoek);
+        vid.addEventListener("loadeddata", () => { scrub.classList.add("klaar"); zoek(); }, { once: true });
+        vid.addEventListener("canplaythrough", () => scrub.dispatchEvent(new Event("geladen")), { once: true });
+        /* iPhone toont pas beelden na één keer afspelen: kort starten en meteen pauzeren */
+        const wek = () => { const p = vid.play(); if (p && p.then) p.then(() => { vid.pause(); zoek(); }, () => {}); };
+        addEventListener("touchstart", wek, { once: true, passive: true });
+        tekenV = (i) => { const d = vid.duration || 0; if (d) { wilT = Math.min(d - .03, (i + .5) * d / N); zoek(); }
+          if (i >= N - 1) { if (klaarB[N - 1]) teken(N - 1); } else if (scrub.classList.contains("eind")) { getekend = -1; scrub.classList.remove("eind"); scrub.dispatchEvent(new Event("eind")); } };
+      }
+      const start = () => { if (vid) { vid.src = vidSrc; vid.load(); vid.play().then(() => vid.pause(), () => {}); laad(N - 1); }
+        else for (let i = 0; i < N; i++) laad(i);
+        addEventListener("scroll", upd3r, { passive: true }); upd3(); };
       new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); start(); } }, { rootMargin: "1600px" }).observe(scrub);
     }
   }
