@@ -1395,3 +1395,7 @@ footer{margin-top:0!important}
 .m3.vidm.klaar .m3-vid{opacity:1}
 .m3.vidm .m3-beeld canvas{opacity:0!important}
 .m3.vidm.eind .m3-beeld canvas{opacity:1!important}
+/* testlink ?kaal: alles extra uit */
+.kaal .drup-laag{display:none!important}
+.kaal .rv,.kaal .plan,.kaal .ul-item,.kaal .vraag,.kaal .route,.kaal .pfoto img,.kaal .vr-img img,.kaal .ul-img img{animation:none!important;opacity:1!important;translate:none!important;scale:none!important}
+.kaal .pill::before{display:none!important}

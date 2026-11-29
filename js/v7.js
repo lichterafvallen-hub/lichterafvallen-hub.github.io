@@ -2,6 +2,8 @@
 (() => {
   const rust = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const muis = false; /* geen muis-effecten: de site moet gewoon als een normale website werken */
+  /* testlink ?kaal: alle extra's uit (druppels, meebewegende kaarten, glimmende knoppen) om te zien wat de telefoon laat haperen */
+  const kaal = /[?&]kaal\b/.test(location.search); if (kaal) document.documentElement.classList.add("kaal");
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const opslag = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
@@ -316,7 +318,7 @@
   }
 
   /* echt druppelend sap (video op groen scherm, groen weggeknipt) loopt met de scroll over de plannen */
-  const dl = document.querySelector(".drup-laag");
+  const dl = kaal ? null : document.querySelector(".drup-laag");
   if (dl) {
     const mobD = innerWidth < 900, ND = mobD ? +dl.dataset.nm : +dl.dataset.n, mapD = mobD ? "img/v7/drup/mob2/d" : "img/v7/drup/d";
     const cvD = dl.querySelector("canvas"), cxD = cvD.getContext("2d"), imD = [], okD = []; let gD = -1, startD = false;
