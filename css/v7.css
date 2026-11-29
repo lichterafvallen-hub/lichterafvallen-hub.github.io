@@ -1436,3 +1436,4 @@ footer{margin-top:0!important}
   .m3.oudm.eind .m3-beeld::after{opacity:0!important}
 }
 @media (max-width:899px){.m3.oudm[data-oe] .m3-pin{overflow-x:clip!important;overflow-y:visible!important}}
+@media (max-width:899px){.m3.oudm[data-oe]{z-index:2!important;position:relative!important}}
