@@ -92,25 +92,12 @@
     const cv = scrub.querySelector("canvas"), ctx = cv.getContext("2d"), regels = scrub.querySelectorAll(".m3-r");
     const beelden = [], klaarB = []; let laatste = -1, getekend = -1, raf3 = 0;
     const strookIm = new Image(); { const s0 = scrub.querySelector(".m3-strook"); if (s0) strookIm.src = s0.getAttribute("src"); }
-    const naam = (i) => map + "f" + String(i + 1).padStart(3, "0") + ".webp?v=3";
-    /* telefoons gooien uitgepakte beeldjes weg en moeten ze dan bij elke scroll opnieuw uitpakken (= haperen).
-       Daarom houden we alleen de beeldjes rond de huidige plek kant-en-klaar (ImageBitmap) in het geheugen. */
-    const bm = [], bezig = [], RAAM = mob ? 18 : 30, kanBm = typeof createImageBitmap === "function";
-    const warm = (c) => { if (!kanBm) return;
-      for (let k = 0; k < N; k++) if (bm[k] && Math.abs(k - c) > RAAM + 6) { try { bm[k].close(); } catch (e) {} bm[k] = null; }
-      for (let d = 0; d <= RAAM; d++) for (const k of [c + d, c - d]) { if (k < 0 || k >= N || bm[k] || bezig[k] || !klaarB[k]) continue;
-        bezig[k] = true; createImageBitmap(beelden[k]).then((b) => { bezig[k] = false; if (Math.abs(k - Math.round(nu)) > RAAM + 6) { b.close(); return; } bm[k] = b; }, () => { bezig[k] = false; }); } };
-    /* alleen beeldjes tekenen die helemaal klaar (gedecodeerd) zijn; anders het dichtstbijzijnde klare beeldje */
-    /* x mag tussen twee beeldjes in liggen: dan vloeien die twee in elkaar over, zodat de video niet van beeldje naar beeldje springt */
-    let sleutel = "";
-    const teken = (x) => { const i = Math.floor(x); let j = -1; for (let k = 0; k < N; k++) { if (klaarB[i - k]) { j = i - k; break; } if (klaarB[i + k]) { j = i + k; break; } }
-      if (j < 0) return; const b = j + 1, f = j === i ? x - i : 0, meng = f > .04 && b < N && klaarB[b];
-      const s = j + ":" + (meng ? Math.round(f * 20) : 0); if (s === sleutel) return; sleutel = s; const im = beelden[j];
+    const naam = (i) => map + "f" + String(i + 1).padStart(3, "0") + ".webp?v=4";
+    /* één scherp beeldje per keer (geen overvloeien: dat werd wazig), alleen beeldjes die helemaal klaar zijn */
+    const teken = (x) => { const i = Math.round(x); let j = -1; for (let k = 0; k < N; k++) { if (klaarB[i - k]) { j = i - k; break; } if (klaarB[i + k]) { j = i + k; break; } }
+      if (j < 0 || j === getekend) return; const im = beelden[j];
       if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
-      ctx.globalAlpha = 1; ctx.drawImage(bm[j] || im, 0, 0);
-      if (meng) { ctx.globalAlpha = Math.round(f * 20) / 20; ctx.drawImage(bm[b] || beelden[b], 0, 0); ctx.globalAlpha = 1; }
-      getekend = j; scrub.classList.add("klaar"); warm(j);
-      if (meng) { /* niet het einde */ if (scrub.classList.contains("eind")) { scrub.classList.remove("eind"); scrub.dispatchEvent(new Event("eind")); } return; }
+      ctx.drawImage(im, 0, 0); getekend = j; scrub.classList.add("klaar");
       /* laatste beeld: de witte glasrand onderaan vervangen door dezelfde rand zonder wit, zodat de druppels er naadloos aan hangen */
       if (j >= N - 1 && strookIm.complete && strookIm.naturalWidth) { const sh = cv.width * strookIm.naturalHeight / strookIm.naturalWidth;
         ctx.clearRect(0, cv.height - sh, cv.width, sh); ctx.drawImage(strookIm, 0, cv.height - sh, cv.width, sh); }
@@ -132,8 +119,8 @@
     let doel = 0, nu = 0;
     /* snel overslaan of terugspringen: meteen naar het juiste beeldje, niet alle beeldjes razendsnel afspelen (dat flikkert) */
     const lus = () => { raf3 = 0; const rr = scrub.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > innerHeight) nu = doel; else nu += (doel - nu) * .35; if (Math.abs(doel - nu) < .02) nu = doel;
-      const x = Math.min(N - 1, Math.max(0, nu));
-      if (Math.abs(x - laatste) > .03 || nu === doel) { teken(x); laatste = x; }
+      const i = Math.min(N - 1, Math.max(0, Math.round(nu)));
+      if (i !== laatste) { teken(i); laatste = i; }
       if (nu !== doel) raf3 = requestAnimationFrame(lus); };
     /* de video loopt precies 1-op-1 met de scroll mee, in zijn echte tempo: eerst de volle schaal, dan omhoog, dan de explosie met splash.
        Geen stilstand en geen naloop: aan het eind van het vaste stuk is ook de video op zijn eind. Tekst wisselt op het moment van de explosie. */
@@ -173,7 +160,8 @@
     }
     if (rust) { regels.forEach((el) => el.classList.add("on")); }
     else {
-      const laad = (i) => { const im = new Image(); im.decoding = "async"; im.src = naam(i); const ok = () => { klaarB[i] = true; if (Math.abs(i - Math.round(nu)) < Math.abs(getekend - Math.round(nu)) || getekend < 0) { laatste = -1; if (!raf3) raf3 = requestAnimationFrame(lus); } };
+      let aantalK = 0;
+      const laad = (i) => { const im = new Image(); im.decoding = "async"; im.src = naam(i); const ok = () => { klaarB[i] = true; if (++aantalK === N) scrub.dispatchEvent(new Event("geladen")); if (Math.abs(i - Math.round(nu)) < Math.abs(getekend - Math.round(nu)) || getekend < 0) { laatste = -1; if (!raf3) raf3 = requestAnimationFrame(lus); } };
         im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); }; beelden[i] = im; };
       const start = () => { for (let i = 0; i < N; i++) laad(i); addEventListener("scroll", upd3r, { passive: true }); upd3(); };
       new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); start(); } }, { rootMargin: "1600px" }).observe(scrub);
@@ -318,7 +306,9 @@
     let volgD = 0;
     const eenD = () => { if (volgD >= ND) return; const i = volgD++; const im = new Image(); im.decoding = "async"; im.src = mapD + String(i + 1).padStart(3, "0") + ".webp?v=3";
       const ok = () => { okD[i] = true; drupR(); eenD(); }; im.onload = () => (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); im.onerror = () => eenD(); imD[i] = im; };
-    const laadD = () => { if (startD) return; startD = true; eenD(); eenD(); eenD(); };
+    const laadD = () => { if (startD) return; startD = true; eenD(); eenD(); };
+    /* druppels pas laden als alle videobeeldjes binnen zijn: dan zit het laden de video niet in de weg */
+    dl.closest("[data-scrub]").addEventListener("geladen", laadD);
     /* de laag zit direct onder de video: zodra de video klaar is gaan de druppels meteen verder, zonder leeg stuk */
     const scr = dl.closest("[data-scrub]"), pinD = scr.querySelector(".m3-pin"), strk = scr.querySelector(".m3-strook");
     /* sticky-top en hoogtes niet bij elke scroll opvragen (liet de telefoon haperen) */
@@ -329,7 +319,7 @@
       const weg = r.height - phD;
       const p = weg > 0 ? Math.min(1, Math.max(0, (stD - r.top) / weg)) : 0, na = Math.max(0, stD + phD - r.bottom);
       /* druppels pas laden als de video bijna klaar is, zodat ze de video zelf niet vertragen */
-      if (p > .55) laadD();
+      if (p > .97) laadD();
       const t = p < .985 ? 0 : Math.min(1, na / (innerHeight * 1.1));
       const zicht = p < .985 || !scr.classList.contains("eind") ? 0 : 1;
       if (zicht !== zichtNu) { zichtNu = zicht; dl.style.opacity = zicht; }
