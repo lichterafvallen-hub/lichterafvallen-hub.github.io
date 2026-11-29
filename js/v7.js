@@ -92,7 +92,7 @@
     const cv = scrub.querySelector("canvas"), ctx = cv.getContext("2d"), regels = scrub.querySelectorAll(".m3-r");
     const beelden = [], klaarB = []; let laatste = -1, getekend = -1, raf3 = 0;
     const strookIm = new Image(); { const s0 = scrub.querySelector(".m3-strook"); if (s0) strookIm.src = s0.getAttribute("src"); }
-    const naam = (i) => map + "f" + String(i + 1).padStart(3, "0") + ".webp?v=2";
+    const naam = (i) => map + "f" + String(i + 1).padStart(3, "0") + ".webp?v=3";
     /* telefoons gooien uitgepakte beeldjes weg en moeten ze dan bij elke scroll opnieuw uitpakken (= haperen).
        Daarom houden we alleen de beeldjes rond de huidige plek kant-en-klaar (ImageBitmap) in het geheugen. */
     const bm = [], bezig = [], RAAM = mob ? 18 : 30, kanBm = typeof createImageBitmap === "function";
@@ -101,10 +101,16 @@
       for (let d = 0; d <= RAAM; d++) for (const k of [c + d, c - d]) { if (k < 0 || k >= N || bm[k] || bezig[k] || !klaarB[k]) continue;
         bezig[k] = true; createImageBitmap(beelden[k]).then((b) => { bezig[k] = false; if (Math.abs(k - Math.round(nu)) > RAAM + 6) { b.close(); return; } bm[k] = b; }, () => { bezig[k] = false; }); } };
     /* alleen beeldjes tekenen die helemaal klaar (gedecodeerd) zijn; anders het dichtstbijzijnde klare beeldje */
-    const teken = (i) => { let j = -1; for (let k = 0; k < N; k++) { if (klaarB[i - k]) { j = i - k; break; } if (klaarB[i + k]) { j = i + k; break; } }
-      if (j < 0 || j === getekend) return; const im = beelden[j];
+    /* x mag tussen twee beeldjes in liggen: dan vloeien die twee in elkaar over, zodat de video niet van beeldje naar beeldje springt */
+    let sleutel = "";
+    const teken = (x) => { const i = Math.floor(x); let j = -1; for (let k = 0; k < N; k++) { if (klaarB[i - k]) { j = i - k; break; } if (klaarB[i + k]) { j = i + k; break; } }
+      if (j < 0) return; const b = j + 1, f = j === i ? x - i : 0, meng = f > .04 && b < N && klaarB[b];
+      const s = j + ":" + (meng ? Math.round(f * 20) : 0); if (s === sleutel) return; sleutel = s; const im = beelden[j];
       if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
-      ctx.drawImage(bm[j] || im, 0, 0); getekend = j; scrub.classList.add("klaar"); warm(j);
+      ctx.globalAlpha = 1; ctx.drawImage(bm[j] || im, 0, 0);
+      if (meng) { ctx.globalAlpha = Math.round(f * 20) / 20; ctx.drawImage(bm[b] || beelden[b], 0, 0); ctx.globalAlpha = 1; }
+      getekend = j; scrub.classList.add("klaar"); warm(j);
+      if (meng) { /* niet het einde */ if (scrub.classList.contains("eind")) { scrub.classList.remove("eind"); scrub.dispatchEvent(new Event("eind")); } return; }
       /* laatste beeld: de witte glasrand onderaan vervangen door dezelfde rand zonder wit, zodat de druppels er naadloos aan hangen */
       if (j >= N - 1 && strookIm.complete && strookIm.naturalWidth) { const sh = cv.width * strookIm.naturalHeight / strookIm.naturalWidth;
         ctx.clearRect(0, cv.height - sh, cv.width, sh); ctx.drawImage(strookIm, 0, cv.height - sh, cv.width, sh); }
@@ -126,8 +132,8 @@
     let doel = 0, nu = 0;
     /* snel overslaan of terugspringen: meteen naar het juiste beeldje, niet alle beeldjes razendsnel afspelen (dat flikkert) */
     const lus = () => { raf3 = 0; const rr = scrub.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > innerHeight) nu = doel; else nu += (doel - nu) * .35; if (Math.abs(doel - nu) < .02) nu = doel;
-      const i = Math.min(N - 1, Math.max(0, Math.round(nu)));
-      if (i !== laatste) { teken(i); laatste = i; }
+      const x = Math.min(N - 1, Math.max(0, nu));
+      if (Math.abs(x - laatste) > .03 || nu === doel) { teken(x); laatste = x; }
       if (nu !== doel) raf3 = requestAnimationFrame(lus); };
     /* de video loopt precies 1-op-1 met de scroll mee, in zijn echte tempo: eerst de volle schaal, dan omhoog, dan de explosie met splash.
        Geen stilstand en geen naloop: aan het eind van het vaste stuk is ook de video op zijn eind. Tekst wisselt op het moment van de explosie. */
