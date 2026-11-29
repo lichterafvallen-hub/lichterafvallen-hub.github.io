@@ -162,7 +162,39 @@
           el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + (.6 + zij * 1.4).toFixed(2) + ") rotate(" + (ro * e).toFixed(1) + "deg)"; }); };
       addEventListener("scroll", vlieg, { passive: true }); addEventListener("resize", vlieg); vlieg();
     }
-    if (rust) { regels.forEach((el) => el.classList.add("on")); }
+    /* telefoon: geen video van losse beeldjes (dat haperde op de iPhone), maar lagen die met je scroll schuiven, draaien en vervagen.
+       Een telefoon doet dat altijd vloeiend: hij hoeft geen nieuwe foto's te tekenen. */
+    const lagenM = mob && ds.lagen && !rust;
+    if (lagenM) {
+      const L = ds.lagen, beeld = scrub.querySelector(".m3-beeld");
+      const doos = document.createElement("div"); doos.className = "lg"; doos.setAttribute("aria-hidden", "true");
+      const mk = (src, cls) => { const im = new Image(); im.src = L + src; im.alt = ""; im.className = cls; im.decoding = "async"; doos.appendChild(im); return im; };
+      const la = mk("a.webp", "lg-a"), lb = mk("b.webp", "lg-b"), lc = mk("c.webp", "lg-c");
+      /* stukken: [bestand, start x%, start y%, eind x%, eind y%, draaien, breedte%, begin] (in procenten van het beeld) */
+      /* alleen zijwaarts het beeld uit, nooit omhoog over de tekst */
+      const st = [["s1", 44, 52, -24, 22, -160, 17, .16], ["s2", 50, 56, -26, 56, 140, 20, .2], ["s3", 47, 50, -18, 36, 220, 10, .18], ["s4", 53, 52, 120, 32, -90, 7, .22],
+        ["s5", 54, 54, 126, 26, -150, 18, .17], ["s6", 52, 58, 122, 64, 120, 15, .24], ["s7", 56, 50, 118, 18, 170, 16, .19], ["s8", 46, 58, -14, 80, -120, 7, .26]]
+        .map(([f, x0, y0, x1, y1, ro, b, t0]) => { const im = mk(f + ".webp", "lg-s"); im.style.left = x0 + "%"; im.style.top = y0 + "%"; im.style.width = b + "%"; return { im, x0, y0, x1, y1, ro, t0 }; });
+      beeld.appendChild(doos); scrub.classList.add("lagm");
+      la.addEventListener("load", () => scrub.classList.add("klaar"), { once: true });
+      let bw = 0, bh = 0; const maat = () => { bw = doos.offsetWidth; bh = doos.offsetHeight; }; maat(); addEventListener("resize", maat);
+      const zacht = (t) => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+      let stapL = -1, eindL = null, rqL = 0;
+      const lagenUpd = () => { rqL = 0; const p = voortgang(); if (!bw) maat();
+        /* schaal in rust -> splash -> sapgolf */
+        const ab = zacht((p - .18) / .18), bc = zacht((p - .58) / .22);
+        lb.style.opacity = (ab * (1 - bc)).toFixed(3); lc.style.opacity = bc.toFixed(3);
+        la.style.opacity = (1 - ab).toFixed(3);
+        la.style.transform = "scale(" + (1 + ab * .06).toFixed(4) + ")";
+        st.forEach((s) => { const t = Math.min(1, Math.max(0, (p - s.t0) / .5)), e = 1 - Math.pow(1 - t, 2.2);
+          const x = (s.x1 - s.x0) / 100 * bw * e, y = (s.y1 - s.y0) / 100 * bh * e - Math.sin(e * Math.PI) * bh * .05;
+          s.im.style.opacity = t <= 0 ? 0 : Math.min(1, t * 8).toFixed(2);
+          s.im.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + (s.ro * e).toFixed(1) + "deg) scale(" + (.35 + e * .85).toFixed(3) + ")"; });
+        const stap = p >= .3 ? 1 : 0; if (stap !== stapL) { stapL = stap; regels.forEach((el, k) => el.classList.toggle("on", k === stap)); }
+        const e = p >= .985; if (e !== eindL) { eindL = e; scrub.classList.toggle("eind", e); scrub.dispatchEvent(new Event("eind")); } };
+      addEventListener("scroll", () => { if (!rqL) rqL = requestAnimationFrame(lagenUpd); }, { passive: true }); lagenUpd();
+    }
+    else if (rust) { regels.forEach((el) => el.classList.add("on")); }
     else {
       let aantalK = 0;
       const laad = (i) => { const im = new Image(); im.decoding = "async"; im.src = naam(i); const ok = () => { klaarB[i] = true; if (++aantalK === N) scrub.dispatchEvent(new Event("geladen")); if (Math.abs(i - Math.round(nu)) < Math.abs(getekend - Math.round(nu)) || getekend < 0) { laatste = -1; if (!raf3) raf3 = requestAnimationFrame(lus); } };
