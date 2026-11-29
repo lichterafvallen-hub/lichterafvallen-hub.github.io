@@ -86,34 +86,47 @@
     const pin = scrub.querySelector(".m3-pin");
     const cv = scrub.querySelector("canvas"), ctx = cv.getContext("2d"), regels = scrub.querySelectorAll(".m3-r");
     const beelden = [], klaarB = []; let laatste = -1, getekend = -1, raf3 = 0;
+    const strookIm = new Image(); { const s0 = scrub.querySelector(".m3-strook"); if (s0) strookIm.src = s0.getAttribute("src"); }
     const naam = (i) => map + "f" + String(i + 1).padStart(3, "0") + ".webp";
     /* alleen beeldjes tekenen die helemaal klaar (gedecodeerd) zijn; anders het dichtstbijzijnde klare beeldje */
     const teken = (i) => { let j = -1; for (let k = 0; k < N; k++) { if (klaarB[i - k]) { j = i - k; break; } if (klaarB[i + k]) { j = i + k; break; } }
       if (j < 0 || j === getekend) return; const im = beelden[j];
       if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
-      ctx.drawImage(im, 0, 0); getekend = j; scrub.classList.add("klaar"); };
+      ctx.drawImage(im, 0, 0); getekend = j; scrub.classList.add("klaar");
+      /* laatste beeld: de witte glasrand onderaan vervangen door dezelfde rand zonder wit, zodat de druppels er naadloos aan hangen */
+      if (j >= N - 1 && strookIm.complete && strookIm.naturalWidth) { const sh = cv.width * strookIm.naturalHeight / strookIm.naturalWidth;
+        ctx.clearRect(0, cv.height - sh, cv.width, sh); ctx.drawImage(strookIm, 0, cv.height - sh, cv.width, sh); }
+      /* druppels mogen pas verschijnen als echt het laatste beeld van de video staat */
+      const e = j >= N - 1; if (e !== scrub.classList.contains("eind")) { scrub.classList.toggle("eind", e); scrub.dispatchEvent(new Event("eind")); } };
     /* telefoon: blok precies zo hoog als tekst + video (geen leeg beige vlak), en de video begint al tijdens het inschuiven */
     const stTop = () => parseFloat(getComputedStyle(pin).top) || 0;
     /* alleen opnieuw rekenen als de breedte verandert: de adresbalk van de telefoon die in- en uitschuift telt niet */
     let laatsteB = 0; const hoogte0 = innerHeight;
     const pas = () => { if (innerWidth === laatsteB) return; laatsteB = innerWidth;
-      if (mob) scrub.style.height = (pin.offsetHeight + Math.round(hoogte0 * .9)) + "px"; else scrub.style.height = ""; };
+      if (mob) scrub.style.height = (pin.offsetHeight + Math.round(hoogte0 * 1.35)) + "px"; else scrub.style.height = ""; };
     pas(); addEventListener("resize", pas);
-    const voortgang = () => { const r = scrub.getBoundingClientRect(), st = stTop(), weg = r.height - pin.offsetHeight, start = mob ? st + innerHeight * .12 : st;
+    const voortgang = () => { const r = scrub.getBoundingClientRect(), st = stTop(), weg = r.height - pin.offsetHeight, start = st;
       const lengte = weg + start - st; return lengte > 0 ? Math.min(1, Math.max(0, (start - r.top) / lengte)) : 0; };
     /* zacht meeglijden: het beeld loopt rustig achter het scrollen aan in plaats van te verspringen */
     let doel = 0, nu = 0;
     /* snel overslaan of terugspringen: meteen naar het juiste beeldje, niet alle beeldjes razendsnel afspelen (dat flikkert) */
-    const lus = () => { raf3 = 0; const rr = scrub.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > innerHeight) nu = doel; else nu += (doel - nu) * (mob ? .3 : .2); if (Math.abs(doel - nu) < .02) nu = doel;
+    const lus = () => { raf3 = 0; const rr = scrub.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > innerHeight) nu = doel; else nu += (doel - nu) * .35; if (Math.abs(doel - nu) < .02) nu = doel;
       const i = Math.min(N - 1, Math.max(0, Math.round(nu)));
       if (i !== laatste) { teken(i); laatste = i; }
       if (nu !== doel) raf3 = requestAnimationFrame(lus); };
-    /* 1e scroll: salade komt omhoog uit de schaal; 2e scroll: de explosie. Alleen vooruit, nooit terugspoelen. */
-    const upd3 = () => { const p = voortgang(), q = Math.min(1, p / .96);
-      if (!B) doel = q * (N - 1);
-      else if (q < .5) { const h = q / .5, rust1 = mob ? .3 : .15; doel = h < rust1 ? 0 : h < rust1 + .12 ? (h - rust1) / .12 * A : A + (h - rust1 - .12) / (.88 - rust1) * (B - A); }
-      else doel = B + (q - .5) / .5 * (N - 1 - B);
-      const stap = q < .5 ? 0 : 1; regels.forEach((el, k) => el.classList.toggle("on", k === stap));
+    /* de video loopt precies 1-op-1 met de scroll mee, in zijn echte tempo: eerst de volle schaal, dan omhoog, dan de explosie met splash.
+       Geen stilstand en geen naloop: aan het eind van het vaste stuk is ook de video op zijn eind. Tekst wisselt op het moment van de explosie. */
+    /* einde: de onderste rand van de video (sap met druppels) loopt als PNG door de plannen in */
+    const strook = scrub.querySelector(".m3-strook"), beeldEl = scrub.querySelector(".m3-beeld");
+    const strookUpd = () => { if (!strook) return; const r = scrub.getBoundingClientRect(), p = voortgang();
+      const na = Math.max(0, stTop() + pin.offsetHeight - r.bottom);
+      /* onderste vervaging gaat pas weg als het laatste beeld staat (klasse eind) */
+      /* strook-zichtbaarheid regelt de drup-laag */
+      strook.style.transform = "none"; };
+    addEventListener("scroll", strookUpd, { passive: true }); addEventListener("resize", strookUpd);
+    const upd3 = () => { const p = voortgang();
+      doel = p * (N - 1); strookUpd();
+      const stap = B && doel >= B ? 1 : 0; regels.forEach((el, k) => el.classList.toggle("on", k === stap));
       if (!raf3) raf3 = requestAnimationFrame(lus); };
     /* 3e scroll: bij de overgang naar de plannen vliegen losse stukjes in 3D naar je toe en langs je heen */
     const vl = scrub.querySelector(".vlieg");
@@ -257,6 +270,40 @@
   /* band met artikelen: loopt vanzelf, pauzeert bij muis, sleepbaar */
   /* diashow met plannen: gewone horizontale lijst die vanzelf één plan doorschuift.
      Klikken op een plan werkt gewoon; pijltjes gaan één plan terug of verder; op de telefoon veeg je. */
+  /* sap druipt bij het scrollen van boven de plannen naar beneden; losse druppels glijden over de kaarten met een glanzend spoor */
+  const gb = document.getElementById("gratis"), drups = gb ? [...gb.querySelectorAll(".sd")] : [];
+  if (gb && drups.length) {
+    /* druppels hangen aan de onderrand van het salade-blok en lopen langs de zijkanten naar beneden, direct mee met de scroll */
+    const sap = () => { const r = gb.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      const t = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + innerHeight * .2)));
+      drups.forEach((d) => { const f = +d.dataset.d, groei = Math.min(1, t * 2.2), los = Math.max(0, t - .35) / .65;
+        const y = los * los * f * r.height * .8, rek = .25 + groei * .85 + los * .15;
+        d.style.transform = "translate3d(0," + y.toFixed(1) + "px,0) scaleY(" + rek.toFixed(3) + ")"; d.style.opacity = t > .01 ? 1 : 0; }); };
+    addEventListener("scroll", sap, { passive: true }); addEventListener("resize", sap); sap();
+  }
+
+  /* echt druppelend sap (video op groen scherm, groen weggeknipt) loopt met de scroll over de plannen */
+  const dl = document.querySelector(".drup-laag");
+  if (dl) {
+    const mobD = innerWidth < 900, ND = mobD ? +dl.dataset.nm : +dl.dataset.n, mapD = mobD ? "img/v7/drup/mob/d" : "img/v7/drup/d";
+    const cvD = dl.querySelector("canvas"), cxD = cvD.getContext("2d"), imD = [], okD = []; let gD = -1, startD = false;
+    const tekenD = (i) => { let j2 = -1; for (let k2 = 0; k2 < ND; k2++) { if (okD[i - k2]) { j2 = i - k2; break; } if (okD[i + k2]) { j2 = i + k2; break; } }
+      if (j2 < 0 || j2 === gD) return; const im = imD[j2]; if (cvD.width !== im.naturalWidth) { cvD.width = im.naturalWidth; cvD.height = im.naturalHeight; }
+      cxD.clearRect(0, 0, cvD.width, cvD.height); cxD.drawImage(im, 0, 0); gD = j2; };
+    const laadD = () => { if (startD) return; startD = true; for (let i = 0; i < ND; i++) { const im = new Image(); im.decoding = "async"; im.src = mapD + String(i + 1).padStart(3, "0") + ".webp?v=3";
+      const ok = () => { okD[i] = true; drupUpd(); }; im.onload = () => (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); imD[i] = im; } };
+    /* de laag zit direct onder de video: zodra de video klaar is gaan de druppels meteen verder, zonder leeg stuk */
+    const scr = dl.closest("[data-scrub]"), pinD = scr.querySelector(".m3-pin"), strk = scr.querySelector(".m3-strook");
+    const drupUpd = () => { const r = scr.getBoundingClientRect(); if (r.bottom < -innerHeight || r.top > innerHeight * 2) return; laadD();
+      const weg = r.height - pinD.offsetHeight, st = parseFloat(getComputedStyle(pinD).top) || 0;
+      const p = weg > 0 ? Math.min(1, Math.max(0, (st - r.top) / weg)) : 0, na = Math.max(0, st + pinD.offsetHeight - r.bottom);
+      const t = p < .985 ? 0 : Math.min(1, na / (innerHeight * 1.1));
+      const zicht = p < .985 || !scr.classList.contains("eind") ? 0 : 1;
+      dl.style.opacity = zicht.toFixed(2); if (strk) strk.style.opacity = 0;
+      tekenD(Math.round(t * (ND - 1))); };
+    addEventListener("scroll", drupUpd, { passive: true }); addEventListener("resize", drupUpd); scr.addEventListener("eind", drupUpd); drupUpd();
+  }
+
   /* homepage (telefoon en computer): gratis-test-plannen lopen continu en rustig door als een lopende band (naadloos rond).
      Werkt met transform (niet met scrollen), want iPhones laten een scrollvlak niet vanuit code bewegen.
      Vinger erop = stil en zelf slepen; loslaten = na 1,5 s loopt hij vanzelf verder. Pijltjes schuiven 1 plan. */

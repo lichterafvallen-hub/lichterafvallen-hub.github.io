@@ -1291,3 +1291,78 @@ footer{margin-top:0!important}
 .ul-tag{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--lila-d);margin:0 0 3px}
 @media(max-width:760px){.ul-lijst{grid-template-columns:1fr}.ul-item{grid-template-columns:72px 1fr}.ul-img{width:72px;height:72px}.ul-item .ar{display:none}}
 .f-soc .fs-pin{background:transparent;box-shadow:none}.f-soc .fs-pin svg{width:44px;height:44px}
+/* langere salade (omhoog + explosie + terugvallen + splash): meer scrollruimte op de computer */
+@media (min-width:901px){.m3{height:300vh}}
+
+/* sap druipt over de plannen: rand bovenaan achter de inhoud, druppels met glanzend spoor over de kaarten */
+#gratis{position:relative;overflow:hidden}
+#gratis>.sap{position:absolute!important;left:0;right:0;top:0;z-index:1!important;pointer-events:none}
+.sap-rand{display:block;width:100%;height:auto;transform-origin:50% 0;transform:translateY(-24%) scaleY(.35);will-change:transform;filter:drop-shadow(0 6px 10px rgba(150,30,20,.18))}
+#gratis>.sap-druppels{position:absolute!important;inset:0;z-index:60!important;pointer-events:none}
+.sd{position:absolute;width:30px;margin-left:-15px;opacity:0;will-change:transform}
+.sd img{position:relative;display:block;width:30px;height:auto;z-index:2;filter:drop-shadow(0 3px 4px rgba(120,20,10,.3))}
+.sd-spoor{position:absolute;left:50%;bottom:50%;width:9px;margin-left:-4.5px;height:0;border-radius:6px;z-index:1;
+  background:linear-gradient(90deg,rgba(190,40,25,.0),rgba(205,55,35,.42) 30%,rgba(255,235,225,.55) 50%,rgba(205,55,35,.42) 70%,rgba(190,40,25,0));
+  -webkit-mask:linear-gradient(180deg,transparent,#000 30%);mask:linear-gradient(180deg,transparent,#000 30%)}
+@media (max-width:900px){.sap-rand{width:170%;margin-left:-35%}.sd,.sd img{width:22px}.sd{margin-left:-11px}.sd-spoor{width:7px;margin-left:-3.5px}}
+@media (prefers-reduced-motion:reduce){.sd{display:none}}
+/* echte druppelvormen: bovenkant loopt zacht uit, rekken mee bij het glijden */
+.sd{margin-left:0;transform-origin:50% 0}
+.sd img{width:100%!important;height:auto;-webkit-mask:linear-gradient(180deg,transparent,#000 28%);mask:linear-gradient(180deg,transparent,#000 28%);filter:drop-shadow(0 4px 6px rgba(120,20,10,.28))}
+@media (max-width:900px){.sd{transform-origin:50% 0}.sd img{width:100%!important}}
+/* sapband kleiner: smalle dikke strook bovenaan, slierten eronder; kop en tekst iets lager zodat ze vrij blijven */
+.sap-rand{transform:translateY(-30%) scaleY(.45);max-width:none}
+#gratis{padding-top:120px!important}
+@media (min-width:1500px){.sap-rand{width:100%}}
+@media (max-width:900px){#gratis{padding-top:96px!important}}
+/* druppels hangen vanaf de onderrand van de salade (bovenrand plannen) langs de zijkanten */
+.sd{top:0!important;margin-left:0}
+.sd.r{margin-left:-22px}
+@media (max-width:900px){.sd.m-weg{display:none}.sd.l{left:0!important}.sd.r{left:auto!important;right:0;margin-left:0}}
+/* plannen in dezelfde warme kleur als de salade: geen harde rand, het sap loopt naadloos door */
+#gratis.gratisband{background:linear-gradient(180deg,#e7e0d0 0%,#ece6d9 45%,#f3efe7 100%)!important}
+#gratis .gratis3.loopt{-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+
+/* ===== fris mint: fruitschaal-video, sap loopt door in de plannen ===== */
+.m3{background:#e3f0e5!important}
+#gratis.gratisband{background:linear-gradient(180deg,#e3f0e5 0%,#e8f3ea 50%,#f1f8f2 100%)!important}
+.vragen{background:#eaf4ec!important}
+/* masker niet meer op de hele doos maar op het beeld zelf; de onderste vervaging verdwijnt aan het eind */
+.m3-beeld{-webkit-mask:none!important;mask:none!important;--eind:0}
+.m3-beeld canvas,.m3-beeld .m3-poster{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 20%,#000 calc(84% + var(--eind) * 16%),rgba(0,0,0,var(--eind)));-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 20%,#000 calc(84% + var(--eind) * 16%),rgba(0,0,0,var(--eind)));mask-composite:intersect}
+.m3-strook{position:absolute;left:0;width:100%;top:84.72%;height:auto;z-index:3;opacity:0;transform-origin:50% 0;pointer-events:none;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.m3-pin{overflow:visible!important}
+.m3{overflow-x:clip}
+#gratis{z-index:1}
+.m3{z-index:2;position:relative}
+@media (max-width:900px){
+  .m3-beeld::before{background:linear-gradient(#e3f0e5,rgba(227,240,229,0))!important}
+  .m3-beeld::after{background:linear-gradient(rgba(227,240,229,0),#e3f0e5)!important;opacity:calc(1 - var(--eind))}
+  .m3-beeld canvas,.m3-beeld .m3-poster{-webkit-mask:none!important;mask:none!important}
+  .m3-strook{-webkit-mask:none;mask:none}
+}
+.m3-beeld .m3-strook{inset:auto!important;top:84.72%!important;left:0!important;width:100%!important;height:auto!important;object-fit:fill!important}
+.m3-beeld .m3-strook{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,#000 55%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,#000 55%,transparent);mask-composite:intersect}
+@media (max-width:900px){.m3-beeld .m3-strook{-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent)}}
+/* echte druipende sap-laag over de plannen */
+#gratis>.drup-laag{position:absolute!important;left:0;right:0;top:0;z-index:55!important;pointer-events:none;opacity:0}
+.drup-laag canvas{display:block;width:100%;height:auto}
+@media (max-width:900px){.drup-laag canvas{width:150%;margin-left:-25%}}
+/* druiplaag direct onder de video, zelfde breedte en zelfde zachte zijranden als de strook */
+.m3-beeld .drup-laag{position:absolute;left:0;width:100%;top:84.72%;z-index:4;pointer-events:none;opacity:0;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.m3-beeld .drup-laag canvas{position:static!important;display:block;width:100%!important;height:auto!important;margin:0!important;opacity:1!important;-webkit-mask:none!important;mask:none!important}
+@media (max-width:900px){.m3-beeld .drup-laag{-webkit-mask:none;mask:none}}
+/* de echte sapstrook van video 2 blijft bovenop; de druppels van de druipvideo komen eronder vandaan */
+.m3-beeld .m3-strook{z-index:5!important;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)!important;mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)!important}
+.m3-beeld .drup-laag{z-index:4;top:86.5%}
+@media (max-width:900px){.m3-beeld .m3-strook{-webkit-mask:none!important;mask:none!important}}
+/* druppels sluiten nu precies aan op de onderrand van de video (zelfde breedte en vorm) */
+.m3-beeld .drup-laag{top:100%!important;-webkit-mask:none!important;mask:none!important}
+/* geen los strookje meer: de druppels hangen direct aan het laatste beeld van de video */
+.m3-beeld .m3-strook{display:none!important}
+.m3-beeld .drup-laag{transition:opacity .12s linear}
+@property --eind{syntax:"<number>";inherits:true;initial-value:0}
+.m3-beeld{transition:--eind .15s linear}
+.m3.eind .m3-beeld{--eind:1}
