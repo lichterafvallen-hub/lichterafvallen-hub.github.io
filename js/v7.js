@@ -88,7 +88,7 @@
   if (scrub) {
     /* telefoon: lichtere set met de helft van de beeldjes */
     const mob = innerWidth < 900, ds = scrub.dataset;
-    const N = mob && ds.nm ? +ds.nm : +ds.n || 96, map = mob && ds.nm ? "img/v7/salade/mobv/" : "img/v7/salade/";
+    const N = mob && ds.nm ? +ds.nm : +ds.n || 96, map = mob && ds.nm ? "img/v7/salade/mobx/" : "img/v7/salade/";
     const A = mob && ds.nm ? +ds.am : +ds.a || 0, B = mob && ds.nm ? +ds.bm : +ds.b || 0;
     const pin = scrub.querySelector(".m3-pin");
     const cv = scrub.querySelector("canvas"), ctx = cv.getContext("2d"), regels = scrub.querySelectorAll(".m3-r");
@@ -101,8 +101,10 @@
       if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
       ctx.drawImage(im, 0, 0); getekend = j; scrub.classList.add("klaar");
       /* laatste beeld: de witte glasrand onderaan vervangen door dezelfde rand zonder wit, zodat de druppels er naadloos aan hangen */
-      if (j >= N - 1 && strookIm.complete && strookIm.naturalWidth) { const sh = cv.width * strookIm.naturalHeight / strookIm.naturalWidth;
-        ctx.clearRect(0, cv.height - sh, cv.width, sh); ctx.drawImage(strookIm, 0, cv.height - sh, cv.width, sh); }
+      /* telefoon: de beeldjes zijn alleen het middelste stuk (72%) dat je ziet, dus ook van de rand alleen het midden */
+      if (j >= N - 1 && strookIm.complete && strookIm.naturalWidth) { const C = mob ? .72 : 1, sw = strookIm.naturalWidth, shh = strookIm.naturalHeight;
+        const sh = cv.width * shh / (sw * C);
+        ctx.clearRect(0, cv.height - sh, cv.width, sh); ctx.drawImage(strookIm, sw * (1 - C) / 2, 0, sw * C, shh, 0, cv.height - sh, cv.width, sh); }
       /* druppels mogen pas verschijnen als echt het laatste beeld van de video staat */
       const e = j >= N - 1; if (e !== scrub.classList.contains("eind")) { scrub.classList.toggle("eind", e); scrub.dispatchEvent(new Event("eind")); } };
     /* telefoon: blok precies zo hoog als tekst + video (geen leeg beige vlak), en de video begint al tijdens het inschuiven */
@@ -320,7 +322,7 @@
   /* echt druppelend sap (video op groen scherm, groen weggeknipt) loopt met de scroll over de plannen */
   const dl = kaal ? null : document.querySelector(".drup-laag");
   if (dl) {
-    const mobD = innerWidth < 900, ND = mobD ? +dl.dataset.nm : +dl.dataset.n, mapD = mobD ? "img/v7/drup/mob2/d" : "img/v7/drup/d";
+    const mobD = innerWidth < 900, ND = mobD ? +dl.dataset.nm : +dl.dataset.n, mapD = mobD ? "img/v7/drup/mobx/d" : "img/v7/drup/d";
     const cvD = dl.querySelector("canvas"), cxD = cvD.getContext("2d"), imD = [], okD = []; let gD = -1, startD = false;
     const tekenD = (i) => { let j2 = -1; for (let k2 = 0; k2 < ND; k2++) { if (okD[i - k2]) { j2 = i - k2; break; } if (okD[i + k2]) { j2 = i + k2; break; } }
       if (j2 < 0 || j2 === gD) return; const im = imD[j2]; if (cvD.width !== im.naturalWidth) { cvD.width = im.naturalWidth; cvD.height = im.naturalHeight; }

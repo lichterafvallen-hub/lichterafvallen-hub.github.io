@@ -1399,3 +1399,5 @@ footer{margin-top:0!important}
 .kaal .drup-laag{display:none!important}
 .kaal .rv,.kaal .plan,.kaal .ul-item,.kaal .vraag,.kaal .route,.kaal .pfoto img,.kaal .vr-img img,.kaal .ul-img img{animation:none!important;opacity:1!important;translate:none!important;scale:none!important}
 .kaal .pill::before{display:none!important}
+/* telefoon: beeldjes zijn alleen het zichtbare middenstuk (72%), scherper en lichter */
+@media (max-width:899px){.m3-beeld canvas{left:14%!important;right:auto!important;width:72%!important;inset:0 auto 0 14%!important}.m3-beeld .drup-laag{left:14%!important;width:72%!important}}
