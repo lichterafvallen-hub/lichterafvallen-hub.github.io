@@ -88,7 +88,7 @@
   if (scrub) {
     /* telefoon: lichtere set met de helft van de beeldjes */
     const mob = innerWidth < 900, ds = scrub.dataset;
-    const N = mob && ds.nm ? +ds.nm : +ds.n || 96, map = mob && ds.nm ? "img/v7/salade/mobx/" : "img/v7/salade/";
+    const N = mob && ds.nm ? +ds.nm : +ds.n || 96, map = mob && ds.nm ? "img/v7/salade/mob4/" : "img/v7/salade/";
     const A = mob && ds.nm ? +ds.am : +ds.a || 0, B = mob && ds.nm ? +ds.bm : +ds.b || 0;
     const pin = scrub.querySelector(".m3-pin");
     const cv = scrub.querySelector("canvas"), ctx = cv.getContext("2d"), regels = scrub.querySelectorAll(".m3-r");
@@ -187,6 +187,10 @@
           if (i >= N - 1) { if (klaarB[N - 1]) teken(N - 1); } else if (scrub.classList.contains("eind")) { getekend = -1; scrub.classList.remove("eind"); scrub.dispatchEvent(new Event("eind")); } };
       }
       const start = () => { if (vid) { vid.src = vidSrc; vid.load(); vid.play().then(() => vid.pause(), () => {}); laad(N - 1); }
+        else if (mob) { /* telefoon: rustig laden, vier tegelijk op volgorde (alles tegelijk liet de iPhone vastlopen) */
+          let volg = 0; const rij = () => { if (volg >= N) return; const i = volg++; laad(i); const im = beelden[i];
+            const door = () => setTimeout(rij, 0); im.addEventListener("load", door, { once: true }); im.addEventListener("error", door, { once: true }); };
+          for (let k = 0; k < 4; k++) rij(); }
         else for (let i = 0; i < N; i++) laad(i);
         addEventListener("scroll", upd3r, { passive: true }); upd3(); };
       new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); start(); } }, { rootMargin: "1600px" }).observe(scrub);
@@ -322,7 +326,7 @@
   /* echt druppelend sap (video op groen scherm, groen weggeknipt) loopt met de scroll over de plannen */
   const dl = kaal ? null : document.querySelector(".drup-laag");
   if (dl) {
-    const mobD = innerWidth < 900, ND = mobD ? +dl.dataset.nm : +dl.dataset.n, mapD = mobD ? "img/v7/drup/mobx/d" : "img/v7/drup/d";
+    const mobD = innerWidth < 900, ND = mobD ? +dl.dataset.nm : +dl.dataset.n, mapD = mobD ? "img/v7/drup/mob4/d" : "img/v7/drup/d";
     const cvD = dl.querySelector("canvas"), cxD = cvD.getContext("2d"), imD = [], okD = []; let gD = -1, startD = false;
     const tekenD = (i) => { let j2 = -1; for (let k2 = 0; k2 < ND; k2++) { if (okD[i - k2]) { j2 = i - k2; break; } if (okD[i + k2]) { j2 = i + k2; break; } }
       if (j2 < 0 || j2 === gD) return; const im = imD[j2]; if (cvD.width !== im.naturalWidth) { cvD.width = im.naturalWidth; cvD.height = im.naturalHeight; }
@@ -333,7 +337,8 @@
       const ok = () => { okD[i] = true; drupR(); eenD(); }; im.onload = () => (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); im.onerror = () => eenD(); imD[i] = im; };
     const laadD = () => { if (startD) return; startD = true; eenD(); eenD(); };
     /* druppels pas laden als alle videobeeldjes binnen zijn: dan zit het laden de video niet in de weg */
-    dl.closest("[data-scrub]").addEventListener("geladen", laadD);
+    /* computer: druppels laden zodra de video binnen is; telefoon: pas aan het eind van de video (scheelt geheugen) */
+    if (!mobD) dl.closest("[data-scrub]").addEventListener("geladen", laadD);
     /* de laag zit direct onder de video: zodra de video klaar is gaan de druppels meteen verder, zonder leeg stuk */
     const scr = dl.closest("[data-scrub]"), pinD = scr.querySelector(".m3-pin"), strk = scr.querySelector(".m3-strook");
     /* sticky-top en hoogtes niet bij elke scroll opvragen (liet de telefoon haperen) */
