@@ -1427,7 +1427,7 @@ footer{margin-top:0!important}
   .m3.oudm .m3-pin{overflow:hidden!important}
   .m3.oudm .m3-beeld{transition:none!important}
   .rv,.plan,.ul-item,.vraag,.route,.pfoto img,.vr-img img,.ul-img img{animation:none!important;opacity:1!important;translate:none!important;scale:none!important}
-  .pill::before{display:none!important}
+  /* knoppen glimmen weer (licht: één streepje als de knop in beeld komt) */
 }
 /* telefoon stap 2: druppels hangen aan het einde van de sapgolf (volle breedte) */
 @media (max-width:899px){
