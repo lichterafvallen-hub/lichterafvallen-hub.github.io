@@ -1407,3 +1407,17 @@ footer{margin-top:0!important}
 .m3-beeld .lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:opacity,transform}
 .m3-beeld .lg .lg-b,.m3-beeld .lg .lg-c{opacity:0}
 .m3-beeld .lg .lg-s{inset:auto;height:auto;object-fit:contain;translate:-50% -50%;opacity:0;z-index:3}
+/* telefoon: oude salade terug (beige, volle breedte, geen druppels) */
+@media (max-width:899px){
+  .m3.oudm{background:linear-gradient(#e7e0d0 0,#e7e0d0 calc(100% - 120px),#e3f0e5 100%)!important}
+  .m3.oudm .m3-beeld>canvas{left:0!important;width:100%!important;inset:0!important}
+  .m3.oudm .m3-beeld::after{background:linear-gradient(rgba(231,224,208,0),#e7e0d0)!important;opacity:1!important}
+  .m3.oudm .drup-laag,.m3.oudm .lg{display:none!important}
+}
+@media (max-width:899px){.m3.oudm .m3-beeld::before{background:linear-gradient(#e7e0d0,rgba(231,224,208,0))!important}}
+/* telefoon: fruitschaal (alleen eerste filmpje) op mint, met de instellingen van de oude salade */
+@media (max-width:899px){
+  .m3.oudm{background:#e3f0e5!important}
+  .m3.oudm .m3-beeld::after{background:linear-gradient(rgba(227,240,229,0),#e3f0e5)!important;opacity:1!important}
+  .m3.oudm .m3-beeld::before{background:linear-gradient(#e3f0e5,rgba(227,240,229,0))!important}
+}

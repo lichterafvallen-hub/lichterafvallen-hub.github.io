@@ -88,8 +88,10 @@
   if (scrub) {
     /* telefoon: lichtere set met de helft van de beeldjes */
     const mob = innerWidth < 900, ds = scrub.dataset;
-    const N = mob && ds.nm ? +ds.nm : +ds.n || 96, map = mob && ds.nm ? "img/v7/salade/mob4/" : "img/v7/salade/";
-    const A = mob && ds.nm ? +ds.am : +ds.a || 0, B = mob && ds.nm ? +ds.bm : +ds.b || 0;
+    /* telefoon: de oude salade (88 beeldjes, liep soepel op de iPhone) met de instellingen van toen */
+    const oudM = mob && !!ds.om; if (oudM) scrub.classList.add("oudm");
+    const N = oudM ? +ds.om : mob && ds.nm ? +ds.nm : +ds.n || 96, map = oudM ? (ds.op || "img/v7/salade/oud/") : mob && ds.nm ? "img/v7/salade/mob4/" : "img/v7/salade/";
+    const A = oudM ? +ds.oa : mob && ds.nm ? +ds.am : +ds.a || 0, B = oudM ? +ds.ob : mob && ds.nm ? +ds.bm : +ds.b || 0;
     const pin = scrub.querySelector(".m3-pin");
     const cv = scrub.querySelector("canvas"), ctx = cv.getContext("2d"), regels = scrub.querySelectorAll(".m3-r");
     const beelden = [], klaarB = []; let laatste = -1, getekend = -1, raf3 = 0, tekenV = null;
@@ -102,7 +104,7 @@
       ctx.drawImage(im, 0, 0); getekend = j; scrub.classList.add("klaar");
       /* laatste beeld: de witte glasrand onderaan vervangen door dezelfde rand zonder wit, zodat de druppels er naadloos aan hangen */
       /* telefoon: de beeldjes zijn alleen het middelste stuk (72%) dat je ziet, dus ook van de rand alleen het midden */
-      if (j >= N - 1 && strookIm.complete && strookIm.naturalWidth) { const C = mob ? .72 : 1, sw = strookIm.naturalWidth, shh = strookIm.naturalHeight;
+      if (!oudM && j >= N - 1 && strookIm.complete && strookIm.naturalWidth) { const C = mob ? .72 : 1, sw = strookIm.naturalWidth, shh = strookIm.naturalHeight;
         const sh = cv.width * shh / (sw * C);
         ctx.clearRect(0, cv.height - sh, cv.width, sh); ctx.drawImage(strookIm, sw * (1 - C) / 2, 0, sw * C, shh, 0, cv.height - sh, cv.width, sh); }
       /* druppels mogen pas verschijnen als echt het laatste beeld van de video staat */
@@ -115,14 +117,14 @@
     /* alleen opnieuw rekenen als de breedte verandert: de adresbalk van de telefoon die in- en uitschuift telt niet */
     let laatsteB = 0; const hoogte0 = innerHeight;
     const pas = () => { if (innerWidth === laatsteB) return; laatsteB = innerWidth;
-      if (mob) scrub.style.height = (pin.offsetHeight + Math.round(hoogte0 * 1.35)) + "px"; else scrub.style.height = ""; };
+      if (mob) scrub.style.height = (pin.offsetHeight + Math.round(hoogte0 * (oudM ? .9 : 1.35))) + "px"; else scrub.style.height = ""; };
     pas(); addEventListener("resize", pas);
-    const voortgang = () => { const r = scrub.getBoundingClientRect(), st = stTop(), weg = r.height - pin.offsetHeight, start = st;
+    const voortgang = () => { const r = scrub.getBoundingClientRect(), st = stTop(), weg = r.height - pin.offsetHeight, start = oudM ? st + innerHeight * .12 : st;
       const lengte = weg + start - st; return lengte > 0 ? Math.min(1, Math.max(0, (start - r.top) / lengte)) : 0; };
     /* zacht meeglijden: het beeld loopt rustig achter het scrollen aan in plaats van te verspringen */
     let doel = 0, nu = 0;
     /* snel overslaan of terugspringen: meteen naar het juiste beeldje, niet alle beeldjes razendsnel afspelen (dat flikkert) */
-    const lus = () => { raf3 = 0; const rr = scrub.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > innerHeight) nu = doel; else nu += (doel - nu) * (mob ? .55 : .35); /* telefoon: heel kort bijlopen (grote sprongen zacht), geen lang naremmen */ if (Math.abs(doel - nu) < (mob ? .6 : .02)) nu = doel;
+    const lus = () => { raf3 = 0; const rr = scrub.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > innerHeight) nu = doel; else nu += (doel - nu) * (oudM ? .3 : mob ? .55 : .35); if (Math.abs(doel - nu) < (mob && !oudM ? .6 : .02)) nu = doel;
       const i = Math.min(N - 1, Math.max(0, Math.round(nu)));
       if (i !== laatste) { if (tekenV) tekenV(i); else teken(i); laatste = i; }
       if (nu !== doel) raf3 = requestAnimationFrame(lus); };
@@ -139,7 +141,11 @@
     /* per beeldscherm-frame één keer rekenen en meteen tekenen (niet bij elk scroll-signaal apart) */
     let stapNu = -1, rq3 = 0;
     const upd3 = () => { const p = voortgang();
-      doel = p * (N - 1);
+      if (oudM) { /* oude salade: eerst rust, dan omhoog, dan de explosie (zoals toen) */
+        const q = Math.min(1, p / .96);
+        if (q < .5) { const h = q / .5, rust1 = .3; doel = h < rust1 ? 0 : h < rust1 + .12 ? (h - rust1) / .12 * A : A + (h - rust1 - .12) / (.88 - rust1) * (B - A); }
+        else doel = B + (q - .5) / .5 * (N - 1 - B);
+      } else doel = p * (N - 1);
       const stap = B && doel >= B ? 1 : 0; if (stap !== stapNu) { stapNu = stap; regels.forEach((el, k) => el.classList.toggle("on", k === stap)); }
       if (raf3) { cancelAnimationFrame(raf3); raf3 = 0; } lus(); };
     const upd3r = () => { if (!rq3) rq3 = requestAnimationFrame(() => { rq3 = 0; upd3(); }); };
@@ -164,7 +170,7 @@
     }
     /* telefoon: geen video van losse beeldjes (dat haperde op de iPhone), maar lagen die met je scroll schuiven, draaien en vervagen.
        Een telefoon doet dat altijd vloeiend: hij hoeft geen nieuwe foto's te tekenen. */
-    const lagenM = mob && ds.lagen && !rust;
+    const lagenM = mob && !oudM && ds.lagen && !rust;
     if (lagenM) {
       const L = ds.lagen, beeld = scrub.querySelector(".m3-beeld");
       const doos = document.createElement("div"); doos.className = "lg"; doos.setAttribute("aria-hidden", "true");
@@ -356,7 +362,7 @@
   }
 
   /* echt druppelend sap (video op groen scherm, groen weggeknipt) loopt met de scroll over de plannen */
-  const dl = kaal ? null : document.querySelector(".drup-laag");
+  const dl = kaal || (innerWidth < 900 && document.querySelector("[data-om]")) ? null : document.querySelector(".drup-laag");
   if (dl) {
     const mobD = innerWidth < 900, ND = mobD ? +dl.dataset.nm : +dl.dataset.n, mapD = mobD ? "img/v7/drup/mob4/d" : "img/v7/drup/d";
     const cvD = dl.querySelector("canvas"), cxD = cvD.getContext("2d"), imD = [], okD = []; let gD = -1, startD = false;
