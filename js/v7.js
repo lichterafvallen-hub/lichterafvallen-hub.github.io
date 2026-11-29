@@ -12,6 +12,11 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("zie"); io.unobserve(e.target); } }), { threshold: .15, rootMargin: "0px 0px -40px 0px" });
   $$(".rv,.schema").forEach((el) => io.observe(el));
 
+  /* knoppen glimmen een keer als ze in beeld komen */
+  const ioG = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const b = e.target; ioG.unobserve(b);
+    setTimeout(() => { b.classList.add("glim"); setTimeout(() => b.classList.remove("glim"), 1200); }, 250); } }), { threshold: .9 });
+  $$(".pill").forEach((b) => ioG.observe(b));
+
   /* magnetische knoppen + klik-golf */
   $$(".pill").forEach((b) => {
     if (muis && !rust && b.classList.contains("mag")) {
@@ -99,7 +104,10 @@
       /* druppels mogen pas verschijnen als echt het laatste beeld van de video staat */
       const e = j >= N - 1; if (e !== scrub.classList.contains("eind")) { scrub.classList.toggle("eind", e); scrub.dispatchEvent(new Event("eind")); } };
     /* telefoon: blok precies zo hoog als tekst + video (geen leeg beige vlak), en de video begint al tijdens het inschuiven */
-    const stTop = () => parseFloat(getComputedStyle(pin).top) || 0;
+    /* sticky-top één keer uitrekenen (en bij draaien/vergroten), niet bij elke scroll: dat liet de telefoon haperen */
+    let stC = parseFloat(getComputedStyle(pin).top) || 0;
+    addEventListener("resize", () => { stC = parseFloat(getComputedStyle(pin).top) || 0; });
+    const stTop = () => stC;
     /* alleen opnieuw rekenen als de breedte verandert: de adresbalk van de telefoon die in- en uitschuift telt niet */
     let laatsteB = 0; const hoogte0 = innerHeight;
     const pas = () => { if (innerWidth === laatsteB) return; laatsteB = innerWidth;
@@ -123,11 +131,14 @@
       /* onderste vervaging gaat pas weg als het laatste beeld staat (klasse eind) */
       /* strook-zichtbaarheid regelt de drup-laag */
       strook.style.transform = "none"; };
-    addEventListener("scroll", strookUpd, { passive: true }); addEventListener("resize", strookUpd);
+    if (strook) strookUpd();
+    /* per beeldscherm-frame één keer rekenen en meteen tekenen (niet bij elk scroll-signaal apart) */
+    let stapNu = -1, rq3 = 0;
     const upd3 = () => { const p = voortgang();
-      doel = p * (N - 1); strookUpd();
-      const stap = B && doel >= B ? 1 : 0; regels.forEach((el, k) => el.classList.toggle("on", k === stap));
-      if (!raf3) raf3 = requestAnimationFrame(lus); };
+      doel = p * (N - 1);
+      const stap = B && doel >= B ? 1 : 0; if (stap !== stapNu) { stapNu = stap; regels.forEach((el, k) => el.classList.toggle("on", k === stap)); }
+      if (raf3) { cancelAnimationFrame(raf3); raf3 = 0; } lus(); };
+    const upd3r = () => { if (!rq3) rq3 = requestAnimationFrame(() => { rq3 = 0; upd3(); }); };
     /* 3e scroll: bij de overgang naar de plannen vliegen losse stukjes in 3D naar je toe en langs je heen */
     const vl = scrub.querySelector(".vlieg");
     if (vl && !rust) {
@@ -151,7 +162,7 @@
     else {
       const laad = (i) => { const im = new Image(); im.decoding = "async"; im.src = naam(i); const ok = () => { klaarB[i] = true; if (Math.abs(i - Math.round(nu)) < Math.abs(getekend - Math.round(nu)) || getekend < 0) { laatste = -1; if (!raf3) raf3 = requestAnimationFrame(lus); } };
         im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); }; beelden[i] = im; };
-      const start = () => { for (let i = 0; i < N; i++) laad(i); addEventListener("scroll", upd3, { passive: true }); upd3(); };
+      const start = () => { for (let i = 0; i < N; i++) laad(i); addEventListener("scroll", upd3r, { passive: true }); upd3(); };
       new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); start(); } }, { rootMargin: "1600px" }).observe(scrub);
     }
   }
@@ -290,18 +301,28 @@
     const tekenD = (i) => { let j2 = -1; for (let k2 = 0; k2 < ND; k2++) { if (okD[i - k2]) { j2 = i - k2; break; } if (okD[i + k2]) { j2 = i + k2; break; } }
       if (j2 < 0 || j2 === gD) return; const im = imD[j2]; if (cvD.width !== im.naturalWidth) { cvD.width = im.naturalWidth; cvD.height = im.naturalHeight; }
       cxD.clearRect(0, 0, cvD.width, cvD.height); cxD.drawImage(im, 0, 0); gD = j2; };
-    const laadD = () => { if (startD) return; startD = true; for (let i = 0; i < ND; i++) { const im = new Image(); im.decoding = "async"; im.src = mapD + String(i + 1).padStart(3, "0") + ".webp?v=3";
-      const ok = () => { okD[i] = true; drupUpd(); }; im.onload = () => (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); imD[i] = im; } };
+    /* rustig laden: drie tegelijk, op volgorde, zodat de telefoon niet even vastloopt */
+    let volgD = 0;
+    const eenD = () => { if (volgD >= ND) return; const i = volgD++; const im = new Image(); im.decoding = "async"; im.src = mapD + String(i + 1).padStart(3, "0") + ".webp?v=3";
+      const ok = () => { okD[i] = true; drupR(); eenD(); }; im.onload = () => (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); im.onerror = () => eenD(); imD[i] = im; };
+    const laadD = () => { if (startD) return; startD = true; eenD(); eenD(); eenD(); };
     /* de laag zit direct onder de video: zodra de video klaar is gaan de druppels meteen verder, zonder leeg stuk */
     const scr = dl.closest("[data-scrub]"), pinD = scr.querySelector(".m3-pin"), strk = scr.querySelector(".m3-strook");
-    const drupUpd = () => { const r = scr.getBoundingClientRect(); if (r.bottom < -innerHeight || r.top > innerHeight * 2) return; laadD();
-      const weg = r.height - pinD.offsetHeight, st = parseFloat(getComputedStyle(pinD).top) || 0;
-      const p = weg > 0 ? Math.min(1, Math.max(0, (st - r.top) / weg)) : 0, na = Math.max(0, st + pinD.offsetHeight - r.bottom);
+    /* sticky-top en hoogtes niet bij elke scroll opvragen (liet de telefoon haperen) */
+    let stD = parseFloat(getComputedStyle(pinD).top) || 0, phD = pinD.offsetHeight, zichtNu = -1, rqD = 0;
+    addEventListener("resize", () => { stD = parseFloat(getComputedStyle(pinD).top) || 0; phD = pinD.offsetHeight; });
+    if (strk) strk.style.opacity = 0;
+    const drupUpd = () => { rqD = 0; const r = scr.getBoundingClientRect(); if (r.bottom < -innerHeight || r.top > innerHeight * 2) return;
+      const weg = r.height - phD;
+      const p = weg > 0 ? Math.min(1, Math.max(0, (stD - r.top) / weg)) : 0, na = Math.max(0, stD + phD - r.bottom);
+      /* druppels pas laden als de video bijna klaar is, zodat ze de video zelf niet vertragen */
+      if (p > .55) laadD();
       const t = p < .985 ? 0 : Math.min(1, na / (innerHeight * 1.1));
       const zicht = p < .985 || !scr.classList.contains("eind") ? 0 : 1;
-      dl.style.opacity = zicht.toFixed(2); if (strk) strk.style.opacity = 0;
-      tekenD(Math.round(t * (ND - 1))); };
-    addEventListener("scroll", drupUpd, { passive: true }); addEventListener("resize", drupUpd); scr.addEventListener("eind", drupUpd); drupUpd();
+      if (zicht !== zichtNu) { zichtNu = zicht; dl.style.opacity = zicht; }
+      if (zicht) tekenD(Math.round(t * (ND - 1))); };
+    const drupR = () => { if (!rqD) rqD = requestAnimationFrame(drupUpd); };
+    addEventListener("scroll", drupR, { passive: true }); addEventListener("resize", drupR); scr.addEventListener("eind", drupR); drupUpd();
   }
 
   /* homepage (telefoon en computer): gratis-test-plannen lopen continu en rustig door als een lopende band (naadloos rond).
