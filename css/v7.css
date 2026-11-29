@@ -1437,3 +1437,5 @@ footer{margin-top:0!important}
 }
 @media (max-width:899px){.m3.oudm[data-oe] .m3-pin{overflow-x:clip!important;overflow-y:visible!important}}
 @media (max-width:899px){.m3.oudm[data-oe]{z-index:2!important;position:relative!important}}
+/* telefoon stap 3: alleen het zichtbare middenstuk, scherper uit het origineel */
+@media (max-width:899px){.m3.oudm[data-oc] .m3-beeld>canvas{left:14%!important;right:auto!important;width:72%!important;inset:0 auto 0 14%!important}}

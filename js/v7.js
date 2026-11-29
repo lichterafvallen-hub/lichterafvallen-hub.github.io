@@ -104,7 +104,7 @@
       ctx.drawImage(im, 0, 0); getekend = j; scrub.classList.add("klaar");
       /* laatste beeld: de witte glasrand onderaan vervangen door dezelfde rand zonder wit, zodat de druppels er naadloos aan hangen */
       /* telefoon: de beeldjes zijn alleen het middelste stuk (72%) dat je ziet, dus ook van de rand alleen het midden */
-      if ((!oudM || ds.oe) && j >= N - 1 && strookIm.complete && strookIm.naturalWidth) { const C = mob && !oudM ? .72 : 1, sw = strookIm.naturalWidth, shh = strookIm.naturalHeight;
+      if ((!oudM || ds.oe) && j >= N - 1 && strookIm.complete && strookIm.naturalWidth) { const C = mob && (!oudM || ds.oc) ? .72 : 1, sw = strookIm.naturalWidth, shh = strookIm.naturalHeight;
         const sh = cv.width * shh / (sw * C);
         ctx.clearRect(0, cv.height - sh, cv.width, sh); ctx.drawImage(strookIm, sw * (1 - C) / 2, 0, sw * C, shh, 0, cv.height - sh, cv.width, sh); }
       /* druppels mogen pas verschijnen als echt het laatste beeld van de video staat */
