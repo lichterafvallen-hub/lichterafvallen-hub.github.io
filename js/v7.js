@@ -86,7 +86,7 @@
   if (scrub) {
     /* telefoon: lichtere set met de helft van de beeldjes */
     const mob = innerWidth < 900, ds = scrub.dataset;
-    const N = mob && ds.nm ? +ds.nm : +ds.n || 96, map = mob && ds.nm ? "img/v7/salade/mob/" : "img/v7/salade/";
+    const N = mob && ds.nm ? +ds.nm : +ds.n || 96, map = mob && ds.nm ? "img/v7/salade/mob90/" : "img/v7/salade/";
     const A = mob && ds.nm ? +ds.am : +ds.a || 0, B = mob && ds.nm ? +ds.bm : +ds.b || 0;
     const pin = scrub.querySelector(".m3-pin");
     const cv = scrub.querySelector("canvas"), ctx = cv.getContext("2d"), regels = scrub.querySelectorAll(".m3-r");
@@ -318,7 +318,7 @@
   /* echt druppelend sap (video op groen scherm, groen weggeknipt) loopt met de scroll over de plannen */
   const dl = document.querySelector(".drup-laag");
   if (dl) {
-    const mobD = innerWidth < 900, ND = mobD ? +dl.dataset.nm : +dl.dataset.n, mapD = mobD ? "img/v7/drup/mob/d" : "img/v7/drup/d";
+    const mobD = innerWidth < 900, ND = mobD ? +dl.dataset.nm : +dl.dataset.n, mapD = mobD ? "img/v7/drup/mob2/d" : "img/v7/drup/d";
     const cvD = dl.querySelector("canvas"), cxD = cvD.getContext("2d"), imD = [], okD = []; let gD = -1, startD = false;
     const tekenD = (i) => { let j2 = -1; for (let k2 = 0; k2 < ND; k2++) { if (okD[i - k2]) { j2 = i - k2; break; } if (okD[i + k2]) { j2 = i + k2; break; } }
       if (j2 < 0 || j2 === gD) return; const im = imD[j2]; if (cvD.width !== im.naturalWidth) { cvD.width = im.naturalWidth; cvD.height = im.naturalHeight; }
