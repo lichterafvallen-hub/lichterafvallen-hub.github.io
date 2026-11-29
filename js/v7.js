@@ -225,7 +225,7 @@
           if (i >= N - 1) { if (klaarB[N - 1]) teken(N - 1); } else if (scrub.classList.contains("eind")) { getekend = -1; scrub.classList.remove("eind"); scrub.dispatchEvent(new Event("eind")); } };
       }
       const start = () => { if (vid) { vid.src = vidSrc; vid.load(); vid.play().then(() => vid.pause(), () => {}); laad(N - 1); }
-        else if (mob) { /* telefoon: rustig laden, vier tegelijk op volgorde (alles tegelijk liet de iPhone vastlopen) */
+        else if (mob && !oudM) { /* telefoon: rustig laden, vier tegelijk op volgorde (alles tegelijk liet de iPhone vastlopen) */
           let volg = 0; const rij = () => { if (volg >= N) return; const i = volg++; laad(i); const im = beelden[i];
             const door = () => setTimeout(rij, 0); im.addEventListener("load", door, { once: true }); im.addEventListener("error", door, { once: true }); };
           for (let k = 0; k < 4; k++) rij(); }

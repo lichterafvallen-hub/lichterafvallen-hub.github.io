@@ -1421,3 +1421,11 @@ footer{margin-top:0!important}
   .m3.oudm .m3-beeld::after{background:linear-gradient(rgba(227,240,229,0),#e3f0e5)!important;opacity:1!important}
   .m3.oudm .m3-beeld::before{background:linear-gradient(#e3f0e5,rgba(227,240,229,0))!important}
 }
+/* telefoon (oude-salade-modus): alles terug zoals toen het soepel liep, geen extra lagen, overgangen of scroll-animaties */
+@media (max-width:899px){
+  .m3.oudm{overflow:visible!important;z-index:auto!important}
+  .m3.oudm .m3-pin{overflow:hidden!important}
+  .m3.oudm .m3-beeld{transition:none!important}
+  .rv,.plan,.ul-item,.vraag,.route,.pfoto img,.vr-img img,.ul-img img{animation:none!important;opacity:1!important;translate:none!important;scale:none!important}
+  .pill::before{display:none!important}
+}
