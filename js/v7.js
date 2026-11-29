@@ -88,7 +88,7 @@
   if (scrub) {
     /* telefoon: lichtere set met de helft van de beeldjes */
     const mob = innerWidth < 900, ds = scrub.dataset;
-    const N = mob && ds.nm ? +ds.nm : +ds.n || 96, map = mob && ds.nm ? "img/v7/salade/mob90/" : "img/v7/salade/";
+    const N = mob && ds.nm ? +ds.nm : +ds.n || 96, map = mob && ds.nm ? "img/v7/salade/mobv/" : "img/v7/salade/";
     const A = mob && ds.nm ? +ds.am : +ds.a || 0, B = mob && ds.nm ? +ds.bm : +ds.b || 0;
     const pin = scrub.querySelector(".m3-pin");
     const cv = scrub.querySelector("canvas"), ctx = cv.getContext("2d"), regels = scrub.querySelectorAll(".m3-r");
@@ -120,7 +120,7 @@
     /* zacht meeglijden: het beeld loopt rustig achter het scrollen aan in plaats van te verspringen */
     let doel = 0, nu = 0;
     /* snel overslaan of terugspringen: meteen naar het juiste beeldje, niet alle beeldjes razendsnel afspelen (dat flikkert) */
-    const lus = () => { raf3 = 0; const rr = scrub.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > innerHeight) nu = doel; else if (mob) nu = doel; /* telefoon: geen naremmen, het beeld staat stil zodra jij stilstaat */ else nu += (doel - nu) * .35; if (Math.abs(doel - nu) < .02) nu = doel;
+    const lus = () => { raf3 = 0; const rr = scrub.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > innerHeight) nu = doel; else nu += (doel - nu) * (mob ? .55 : .35); /* telefoon: heel kort bijlopen (grote sprongen zacht), geen lang naremmen */ if (Math.abs(doel - nu) < (mob ? .6 : .02)) nu = doel;
       const i = Math.min(N - 1, Math.max(0, Math.round(nu)));
       if (i !== laatste) { if (tekenV) tekenV(i); else teken(i); laatste = i; }
       if (nu !== doel) raf3 = requestAnimationFrame(lus); };
