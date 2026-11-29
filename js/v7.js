@@ -92,12 +92,19 @@
     const cv = scrub.querySelector("canvas"), ctx = cv.getContext("2d"), regels = scrub.querySelectorAll(".m3-r");
     const beelden = [], klaarB = []; let laatste = -1, getekend = -1, raf3 = 0;
     const strookIm = new Image(); { const s0 = scrub.querySelector(".m3-strook"); if (s0) strookIm.src = s0.getAttribute("src"); }
-    const naam = (i) => map + "f" + String(i + 1).padStart(3, "0") + ".webp";
+    const naam = (i) => map + "f" + String(i + 1).padStart(3, "0") + ".webp?v=2";
+    /* telefoons gooien uitgepakte beeldjes weg en moeten ze dan bij elke scroll opnieuw uitpakken (= haperen).
+       Daarom houden we alleen de beeldjes rond de huidige plek kant-en-klaar (ImageBitmap) in het geheugen. */
+    const bm = [], bezig = [], RAAM = mob ? 18 : 30, kanBm = typeof createImageBitmap === "function";
+    const warm = (c) => { if (!kanBm) return;
+      for (let k = 0; k < N; k++) if (bm[k] && Math.abs(k - c) > RAAM + 6) { try { bm[k].close(); } catch (e) {} bm[k] = null; }
+      for (let d = 0; d <= RAAM; d++) for (const k of [c + d, c - d]) { if (k < 0 || k >= N || bm[k] || bezig[k] || !klaarB[k]) continue;
+        bezig[k] = true; createImageBitmap(beelden[k]).then((b) => { bezig[k] = false; if (Math.abs(k - Math.round(nu)) > RAAM + 6) { b.close(); return; } bm[k] = b; }, () => { bezig[k] = false; }); } };
     /* alleen beeldjes tekenen die helemaal klaar (gedecodeerd) zijn; anders het dichtstbijzijnde klare beeldje */
     const teken = (i) => { let j = -1; for (let k = 0; k < N; k++) { if (klaarB[i - k]) { j = i - k; break; } if (klaarB[i + k]) { j = i + k; break; } }
       if (j < 0 || j === getekend) return; const im = beelden[j];
       if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
-      ctx.drawImage(im, 0, 0); getekend = j; scrub.classList.add("klaar");
+      ctx.drawImage(bm[j] || im, 0, 0); getekend = j; scrub.classList.add("klaar"); warm(j);
       /* laatste beeld: de witte glasrand onderaan vervangen door dezelfde rand zonder wit, zodat de druppels er naadloos aan hangen */
       if (j >= N - 1 && strookIm.complete && strookIm.naturalWidth) { const sh = cv.width * strookIm.naturalHeight / strookIm.naturalWidth;
         ctx.clearRect(0, cv.height - sh, cv.width, sh); ctx.drawImage(strookIm, 0, cv.height - sh, cv.width, sh); }
