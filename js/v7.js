@@ -120,7 +120,7 @@
     /* zacht meeglijden: het beeld loopt rustig achter het scrollen aan in plaats van te verspringen */
     let doel = 0, nu = 0;
     /* snel overslaan of terugspringen: meteen naar het juiste beeldje, niet alle beeldjes razendsnel afspelen (dat flikkert) */
-    const lus = () => { raf3 = 0; const rr = scrub.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > innerHeight) nu = doel; else nu += (doel - nu) * .35; if (Math.abs(doel - nu) < .02) nu = doel;
+    const lus = () => { raf3 = 0; const rr = scrub.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > innerHeight) nu = doel; else if (mob) nu = doel; /* telefoon: geen naremmen, het beeld staat stil zodra jij stilstaat */ else nu += (doel - nu) * .35; if (Math.abs(doel - nu) < .02) nu = doel;
       const i = Math.min(N - 1, Math.max(0, Math.round(nu)));
       if (i !== laatste) { if (tekenV) tekenV(i); else teken(i); laatste = i; }
       if (nu !== doel) raf3 = requestAnimationFrame(lus); };
