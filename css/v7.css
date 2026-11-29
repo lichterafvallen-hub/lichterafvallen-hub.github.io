@@ -1429,3 +1429,10 @@ footer{margin-top:0!important}
   .rv,.plan,.ul-item,.vraag,.route,.pfoto img,.vr-img img,.ul-img img{animation:none!important;opacity:1!important;translate:none!important;scale:none!important}
   .pill::before{display:none!important}
 }
+/* telefoon stap 2: druppels hangen aan het einde van de sapgolf (volle breedte) */
+@media (max-width:899px){
+  .m3.oudm[data-oe] .drup-laag{display:block!important;left:0!important;width:100%!important}
+  .m3.oudm .m3-beeld::after{transition:opacity .25s linear}
+  .m3.oudm.eind .m3-beeld::after{opacity:0!important}
+}
+@media (max-width:899px){.m3.oudm[data-oe] .m3-pin{overflow-x:clip!important;overflow-y:visible!important}}

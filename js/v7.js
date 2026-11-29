@@ -104,7 +104,7 @@
       ctx.drawImage(im, 0, 0); getekend = j; scrub.classList.add("klaar");
       /* laatste beeld: de witte glasrand onderaan vervangen door dezelfde rand zonder wit, zodat de druppels er naadloos aan hangen */
       /* telefoon: de beeldjes zijn alleen het middelste stuk (72%) dat je ziet, dus ook van de rand alleen het midden */
-      if (!oudM && j >= N - 1 && strookIm.complete && strookIm.naturalWidth) { const C = mob ? .72 : 1, sw = strookIm.naturalWidth, shh = strookIm.naturalHeight;
+      if ((!oudM || ds.oe) && j >= N - 1 && strookIm.complete && strookIm.naturalWidth) { const C = mob && !oudM ? .72 : 1, sw = strookIm.naturalWidth, shh = strookIm.naturalHeight;
         const sh = cv.width * shh / (sw * C);
         ctx.clearRect(0, cv.height - sh, cv.width, sh); ctx.drawImage(strookIm, sw * (1 - C) / 2, 0, sw * C, shh, 0, cv.height - sh, cv.width, sh); }
       /* druppels mogen pas verschijnen als echt het laatste beeld van de video staat */
@@ -362,9 +362,9 @@
   }
 
   /* echt druppelend sap (video op groen scherm, groen weggeknipt) loopt met de scroll over de plannen */
-  const dl = kaal || (innerWidth < 900 && document.querySelector("[data-om]")) ? null : document.querySelector(".drup-laag");
+  const dl = kaal || (innerWidth < 900 && document.querySelector("[data-om]:not([data-oe])")) ? null : document.querySelector(".drup-laag");
   if (dl) {
-    const mobD = innerWidth < 900, ND = mobD ? +dl.dataset.nm : +dl.dataset.n, mapD = mobD ? "img/v7/drup/mob4/d" : "img/v7/drup/d";
+    const mobD = innerWidth < 900, ND = mobD ? +dl.dataset.nm : +dl.dataset.n, mapD = mobD ? "img/v7/drup/mobv/d" : "img/v7/drup/d";
     const cvD = dl.querySelector("canvas"), cxD = cvD.getContext("2d"), imD = [], okD = []; let gD = -1, startD = false;
     const tekenD = (i) => { let j2 = -1; for (let k2 = 0; k2 < ND; k2++) { if (okD[i - k2]) { j2 = i - k2; break; } if (okD[i + k2]) { j2 = i + k2; break; } }
       if (j2 < 0 || j2 === gD) return; const im = imD[j2]; if (cvD.width !== im.naturalWidth) { cvD.width = im.naturalWidth; cvD.height = im.naturalHeight; }
