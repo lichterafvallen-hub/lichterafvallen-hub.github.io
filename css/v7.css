@@ -1443,3 +1443,8 @@ footer{margin-top:0!important}
 #gratis .gratis3.loopt{cursor:grab;touch-action:pan-y}
 #gratis .gratis3.loopt.sleept{cursor:grabbing;user-select:none;-webkit-user-select:none}
 #gratis .gratis3.loopt.sleept a{pointer-events:none}
+/* strook "Uit de video" bovenaan de homepage (bio-link van Instagram komt hier binnen) */
+.uitvideo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:10px 20px 0;font:600 13.5px/1.2 Inter,sans-serif}
+.uitvideo .uv-l{color:var(--soft)}
+.uitvideo a{color:var(--ink);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px;white-space:nowrap}
+.uitvideo a:hover{border-color:var(--ink)}
