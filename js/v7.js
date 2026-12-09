@@ -201,6 +201,39 @@
       addEventListener("scroll", () => { if (!rqL) rqL = requestAnimationFrame(lagenUpd); }, { passive: true }); lagenUpd();
     }
     else if (rust) { regels.forEach((el) => el.classList.add("on")); }
+    else if (mob && ds.hv) {
+      /* telefoon: twee echte video's. Omlaag scrollen speelt de heen-video, omhoog de terug-video (dezelfde video achterstevoren).
+         De video speelt in zijn eigen tempo door tot waar je gescrold hebt, dus hij loopt vloeiend en stopt niet per beeldje. */
+      const mk = (src) => { const v = document.createElement("video"); v.className = "m3-vid"; v.muted = true; v.defaultMuted = true; v.playsInline = true;
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.preload = "auto"; v.src = src; cv.parentNode.insertBefore(v, cv); return v; };
+      const vH = mk(ds.hv), vT = mk(ds.tv); vT.style.visibility = "hidden"; scrub.classList.add("vidm");
+      let act = vH, D = 0, doelT = 0, wissel = false, rq = 0, stapH = -1;
+      const laatste = new Image(); laatste.decoding = "async"; laatste.src = naam(N - 1);
+      laatste.onload = () => { beelden[N - 1] = laatste; klaarB[N - 1] = true; };
+      vH.addEventListener("loadedmetadata", () => { D = vH.duration; kick(); });
+      vH.addEventListener("loadeddata", () => scrub.classList.add("klaar"), { once: true });
+      vH.addEventListener("canplaythrough", () => scrub.dispatchEvent(new Event("geladen")), { once: true });
+      /* iPhone toont pas beelden na één keer afspelen: beide video's kort starten en meteen pauzeren */
+      const wek = () => [vH, vT].forEach((v) => { const p = v.play(); if (p && p.then) p.then(() => { if (v !== act || Math.abs(doelT - pos()) < .05) v.pause(); kick(); }, () => {}); });
+      addEventListener("touchstart", wek, { once: true, passive: true });
+      const pos = () => act === vH ? vH.currentTime : D - vT.currentTime;
+      const doelVan = () => { const q = Math.min(1, voortgang() / .96); return D * (q < .12 ? 0 : (q - .12) / .88); };
+      const eind = (p) => { const e = act.paused && p >= D - .06;
+        if (e && !scrub.classList.contains("eind")) { getekend = -1; teken(N - 1); }
+        if (e !== scrub.classList.contains("eind")) { scrub.classList.toggle("eind", e); scrub.dispatchEvent(new Event("eind")); }
+        const stap = p / D > .3 ? 1 : 0; if (stap !== stapH) { stapH = stap; regels.forEach((el, k) => el.classList.toggle("on", k === stap)); } };
+      const stuur = () => { rq = 0; if (!D || wissel) return;
+        const p = pos(), diff = doelT - p, richt = act === vH ? 1 : -1;
+        if (!act.paused) { if (diff * richt <= .03) act.pause(); else act.playbackRate = Math.min(3, Math.max(1, Math.abs(diff) * 1.5)); }
+        else if (Math.abs(diff) > .05) {
+          const wil = diff > 0 ? vH : vT;
+          if (wil !== act) { wissel = true; const oud = act; wil.currentTime = wil === vH ? p : Math.max(0, D - p);
+            wil.addEventListener("seeked", () => { wil.style.visibility = "visible"; oud.style.visibility = "hidden"; act = wil; wissel = false; kick(); }, { once: true }); return; }
+          act.playbackRate = Math.min(3, Math.max(1, Math.abs(diff) * 1.5)); const pr = act.play(); if (pr && pr.catch) pr.catch(() => {}); }
+        eind(pos()); if (!act.paused) rq = requestAnimationFrame(stuur); };
+      const kick = () => { doelT = doelVan(); if (!rq) rq = requestAnimationFrame(stuur); };
+      addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick);
+    }
     else {
       let aantalK = 0;
       const laad = (i) => { const im = new Image(); im.decoding = "async"; im.src = naam(i); const ok = () => { klaarB[i] = true; if (++aantalK === N) scrub.dispatchEvent(new Event("geladen")); if (Math.abs(i - Math.round(nu)) < Math.abs(getekend - Math.round(nu)) || getekend < 0) { laatste = -1; if (!raf3) raf3 = requestAnimationFrame(lus); } };
@@ -376,11 +409,11 @@
     const laadD = () => { if (startD) return; startD = true; eenD(); eenD(); };
     /* druppels pas laden als alle videobeeldjes binnen zijn: dan zit het laden de video niet in de weg */
     /* computer: druppels laden zodra de video binnen is; telefoon: pas aan het eind van de video (scheelt geheugen) */
-    if (!mobD) dl.closest("[data-scrub]").addEventListener("geladen", laadD);
+    dl.closest("[data-scrub]").addEventListener("geladen", laadD);
     /* de laag zit direct onder de video: zodra de video klaar is gaan de druppels meteen verder, zonder leeg stuk */
     const scr = dl.closest("[data-scrub]"), pinD = scr.querySelector(".m3-pin"), strk = scr.querySelector(".m3-strook");
     /* sticky-top en hoogtes niet bij elke scroll opvragen (liet de telefoon haperen) */
-    let stD = parseFloat(getComputedStyle(pinD).top) || 0, phD = pinD.offsetHeight, zichtNu = -1, rqD = 0;
+    let doelD = 0, tD = 0, stD = parseFloat(getComputedStyle(pinD).top) || 0, phD = pinD.offsetHeight, zichtNu = -1, rqD = 0;
     addEventListener("resize", () => { stD = parseFloat(getComputedStyle(pinD).top) || 0; phD = pinD.offsetHeight; });
     if (strk) strk.style.opacity = 0;
     const drupUpd = () => { rqD = 0; const r = scr.getBoundingClientRect(); if (r.bottom < -innerHeight || r.top > innerHeight * 2) return;
@@ -388,10 +421,12 @@
       const p = weg > 0 ? Math.min(1, Math.max(0, (stD - r.top) / weg)) : 0, na = Math.max(0, stD + phD - r.bottom);
       /* druppels pas laden als de video bijna klaar is, zodat ze de video zelf niet vertragen */
       if (p > .97) laadD();
-      const t = p < .985 ? 0 : Math.min(1, na / (innerHeight * 1.1));
-      const zicht = p < .985 || !scr.classList.contains("eind") ? 0 : 1;
+      doelD = p < .985 ? 0 : Math.min(1, na / (innerHeight * 1.1));
+      if (Math.abs(doelD - tD) < .002 || r.bottom < 0 || r.top > innerHeight) tD = doelD; else tD += (doelD - tD) * .3;
+      const zicht = !scr.classList.contains("eind") ? 0 : 1;
       if (zicht !== zichtNu) { zichtNu = zicht; dl.style.opacity = zicht; }
-      if (zicht) tekenD(Math.round(t * (ND - 1))); };
+      if (zicht) tekenD(Math.round(tD * (ND - 1)));
+      if (tD !== doelD) drupR(); };
     const drupR = () => { if (!rqD) rqD = requestAnimationFrame(drupUpd); };
     addEventListener("scroll", drupR, { passive: true }); addEventListener("resize", drupR); scr.addEventListener("eind", drupR); drupUpd();
   }
