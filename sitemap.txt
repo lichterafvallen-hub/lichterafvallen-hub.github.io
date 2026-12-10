@@ -25,3 +25,4 @@ https://lichterafvallen-hub.github.io/uitleg/gourmetten-calorieen.html
 https://lichterafvallen-hub.github.io/uitleg/borrelhapjes-calorieen.html
 https://lichterafvallen-hub.github.io/uitleg/romige-pompoensoep.html
 https://lichterafvallen-hub.github.io/uitleg/pompoen-restjes.html
+https://lichterafvallen-hub.github.io/tools/feestdagen-teller.html

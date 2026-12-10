@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feestdagen-teller: hoeveel kcal eet je op kerst en oudjaar? | Lichter</title>
+<meta name="claude:search" content="Een rekenhulp voor feestdagen: je tikt aan wat je eet bij de gourmet, de borrel of op oudjaar en ziet het totaal aantal kcal, hoeveel minuten wandelen dat is en welke ruil het lichter maakt. Lichte lila kaarten met plus- en minknoppen en een vaste totaalbalk onderaan. Ook bekend als calorieteller of kcal-calculator.">
+<meta name="description" content="Tik aan wat je eet bij de gourmet, de borrel en op oudjaar. Je ziet meteen hoeveel kcal het is, hoe lang je daarvoor wandelt en welke ruil het lichter maakt.">
+<link rel="canonical" href="https://lichterafvallen-hub.github.io/tools/feestdagen-teller.html">
+<meta property="og:title" content="Feestdagen-teller: hoeveel kcal eet je op kerst en oudjaar?">
+<meta property="og:description" content="Tik aan wat je eet bij de gourmet, de borrel en op oudjaar. Je ziet meteen de kcal, de wandelminuten en de ruil die het lichter maakt.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="400e3aaf-27d7-4629-b9e2-d2922d3f3433" data-domains="lichterafvallen-hub.github.io"></script>
+<style>
+  :root{--bg:#f6f4fc;--card:#fff;--ink:#17161c;--soft:#5d5b66;--line:#e7e4f0;--lila:#d4c6fa;--lila-d:#6f45d6;--mint:#c9f2dd;--mint-d:#17875c;--koraal:#ffb7a1;--koraal-d:#c84a27;--r:18px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:760px;margin:0 auto;padding:28px 18px 140px}
+  .kop small{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--lila-d);background:#ece5ff;padding:4px 10px;border-radius:99px}
+  h1{font-size:clamp(28px,6vw,40px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 10px}
+  .kop p{color:var(--soft);margin:0 0 22px;max-width:56ch}
+  .tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+  .tabs button{font:inherit;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:99px;cursor:pointer;transition:background .2s,border-color .2s}
+  .tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .lijst{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .rij{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+  .rij:first-child{border-top:0}
+  .naam{font-weight:600}
+  .info{font-size:14px;color:var(--soft)}
+  .tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:1px}
+  .licht{background:var(--mint);color:var(--mint-d)}.zwaar{background:#ffe3da;color:var(--koraal-d)}.midden{background:#f4ecc6;color:#8a6d00}
+  .teller{display:flex;align-items:center;gap:6px}
+  .teller button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#faf9fd;font-size:22px;line-height:1;cursor:pointer;color:var(--ink);touch-action:manipulation;transition:transform .12s}
+  .teller button:active{transform:scale(.92)}
+  .teller output{min-width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+  .uitleg{font-size:14px;color:var(--soft);margin:14px 4px 0}
+  .balk{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+  .balk-in{max-width:760px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .totaal{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .totaal span{font-size:15px;font-weight:600;color:var(--soft);margin-left:4px}
+  .wandel{font-size:15px;color:var(--soft)}
+  .wandel b{color:var(--ink)}
+  .ruil{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .ruil h2{font-size:19px;margin:0 0 8px}
+  .ruil ul{margin:0;padding-left:20px}
+  .ruil li{margin:6px 0}
+  .ruil .leeg{color:var(--soft);margin:0}
+  .cta{margin-top:22px;background:var(--lila);border-radius:var(--r);padding:20px}
+  .cta h2{font-size:19px;margin:0 0 6px}
+  .cta p{margin:0 0 12px}
+  .cta a{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:12px}
+  .voet{font-size:13px;color:var(--soft);margin-top:22px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="kop">
+    <p style="margin:0 0 14px"><a href="../index.html" style="color:var(--ink);font-weight:700;text-decoration:none">← Lichter</a></p>
+    <small>Gratis rekenhulp</small>
+    <h1>Hoeveel eet je echt op een feestavond?</h1>
+    <p>Tel wat je eet bij de gourmet, de borrel of op oudjaar. Onderaan zie je het totaal, hoe lang je daarvoor wandelt en welke ruil het lichter maakt. Zonder verbod en zonder schuldgevoel.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="gourmet">Gourmet</button>
+    <button role="tab" aria-selected="false" data-tab="borrel">Borrel</button>
+    <button role="tab" aria-selected="false" data-tab="oudjaar">Oudjaar</button>
+  </div>
+
+  <section class="lijst" id="lijst" aria-live="polite"></section>
+  <p class="uitleg" id="uitleg"></p>
+
+  <section class="ruil">
+    <h2>Lichter zonder iets te missen</h2>
+    <div id="ruil"><p class="leeg">Tik iets aan, dan zie je hier welke ruil het meeste scheelt.</p></div>
+  </section>
+
+  <section class="cta">
+    <h2>Na de feestdagen rustig verder?</h2>
+    <p>Kies je eigen route: gewoon afvallen, keto, recepten of bewegen. Je probeert eerst gratis.</p>
+    <a href="../plannen.html" data-umami-event="teller-naar-plannen">Bekijk de routes</a>
+  </section>
+
+  <p class="voet">Meer weten? Lees <a href="../uitleg/gourmetten-calorieen.html">gourmetten en calorieën</a>, <a href="../uitleg/borrelhapjes-calorieen.html">borrelhapjes</a> of <a href="../uitleg/oliebollen-calorieen.html">oliebollen</a>.</p>
+  <p class="voet">Waarden zijn gemiddelden en afgerond (bron: Voedingscentrum en etiketten). Gourmet is per 100 gram, ongeveer 1 normaal bordje vlees. Wandelen is op gemiddeld tempo, ongeveer 5 kcal per minuut.</p>
+</main>
+
+<div class="balk" role="status">
+  <div class="balk-in">
+    <div class="totaal" id="totaal">0<span>kcal</span></div>
+    <div class="wandel" id="wandel">Tik hierboven aan wat je eet.</div>
+  </div>
+</div>
+
+<script>
+const DATA={
+  gourmet:{uitleg:"Per 100 gram, ongeveer één portie vlees of vis op de plaat.",items:[
+    {id:"kip",n:"Kipfilet naturel",k:110,s:"licht"},
+    {id:"bief",n:"Biefstukje",k:130,s:"licht"},
+    {id:"varkh",n:"Varkenshaas",k:120,s:"licht"},
+    {id:"garn",n:"Garnalen of vis",k:100,s:"licht"},
+    {id:"shoarma",n:"Gemarineerde kip of shoarma",k:200,s:"midden",r:"kip"},
+    {id:"slavink",n:"Hamburgertje of slavink",k:245,s:"zwaar",r:"bief"},
+    {id:"spek",n:"Spekjes of spekrolletjes",k:325,s:"zwaar",r:"varkh"},
+    {id:"stok",n:"Stokbrood met kruidenboter (2 snee)",k:260,s:"zwaar",r:"stokkaal"},
+    {id:"stokkaal",n:"Stokbrood zonder boter (1 snee)",k:80,s:"licht"},
+    {id:"saus",n:"Knoflook- of cocktailsaus (3 el)",k:220,s:"zwaar",r:"yogdip"},
+    {id:"yogdip",n:"Yoghurt-knoflookdip (3 el)",k:45,s:"licht"}]},
+  borrel:{uitleg:"Per stuk of per handje, zoals je het van een schaal pakt.",items:[
+    {id:"groente",n:"Komkommer, wortel, paprika (bakje)",k:20,s:"licht"},
+    {id:"hummus",n:"Groente met 2 el hummus",k:80,s:"licht"},
+    {id:"kaas",n:"Blokje jonge kaas",k:40,s:"midden"},
+    {id:"worst",n:"3 plakjes salami of worst",k:65,s:"midden"},
+    {id:"bitter",n:"Bitterbal",k:65,s:"zwaar",r:"toast"},
+    {id:"frik",n:"Mini-frikandel of kipnugget",k:55,s:"zwaar",r:"groente"},
+    {id:"toast",n:"Toastje roomkaas en zalm",k:60,s:"midden"},
+    {id:"chips",n:"Handje chips (25 g)",k:135,s:"zwaar",r:"hummus"},
+    {id:"nootjes",n:"Handje borrelnootjes (25 g)",k:140,s:"zwaar",r:"groente"},
+    {id:"sauc",n:"Saucijzenbroodje (klein)",k:150,s:"zwaar",r:"toast"}]},
+  oudjaar:{uitleg:"Per stuk. In Vlaanderen zijn smoutebollen kleiner dan Nederlandse oliebollen.",items:[
+    {id:"smout",n:"Smoutebol (klein)",k:60,s:"licht"},
+    {id:"olie",n:"Oliebol zonder krenten",k:200,s:"midden"},
+    {id:"oliek",n:"Oliebol met krenten",k:230,s:"midden"},
+    {id:"beignet",n:"Appelbeignet",k:250,s:"zwaar",r:"olie"},
+    {id:"flap",n:"Appelflap",k:350,s:"zwaar",r:"olie"},
+    {id:"berliner",n:"Berliner bol met room",k:380,s:"zwaar",r:"olie"},
+    {id:"bubbel",n:"Glas bubbels",k:90,s:"midden"},
+    {id:"advocaat",n:"Glas advocaat met slagroom",k:190,s:"zwaar",r:"bubbel"},
+    {id:"gluhwein",n:"Glas glühwein",k:160,s:"zwaar",r:"bubbel"}]}
+};
+const telling={};let tab="gourmet";
+const alle={};Object.values(DATA).forEach(g=>g.items.forEach(i=>alle[i.id]=i));
+const $=s=>document.querySelector(s);
+function teken(){
+  const g=DATA[tab];$("#uitleg").textContent=g.uitleg;
+  $("#lijst").innerHTML=g.items.map(i=>`<div class="rij"><div><div class="naam">${i.n}<span class="tag ${i.s}">${i.s}</span></div><div class="info">± ${i.k} kcal</div></div><div class="teller"><button aria-label="Minder ${i.n}" data-min="${i.id}">−</button><output>${telling[i.id]||0}</output><button aria-label="Meer ${i.n}" data-plus="${i.id}">+</button></div></div>`).join("");
+}
+function reken(){
+  let tot=0;const ruilen=[];
+  for(const id in telling){const n=telling[id];if(!n)continue;const i=alle[id];tot+=n*i.k;
+    if(i.r){const a=alle[i.r];const scheelt=n*(i.k-a.k);if(scheelt>0)ruilen.push({van:i.n,naar:a.n,n,scheelt});}}
+  $("#totaal").innerHTML=Math.round(tot).toLocaleString("nl-NL")+"<span>kcal</span>";
+  const min=Math.round(tot/5);
+  $("#wandel").innerHTML=tot?`Dat is ongeveer <b>${min>=60?Math.floor(min/60)+" uur "+(min%60)+" min":min+" min"}</b> wandelen.`:"Tik hierboven aan wat je eet.";
+  ruilen.sort((a,b)=>b.scheelt-a.scheelt);
+  const bespaar=ruilen.reduce((s,r)=>s+r.scheelt,0);
+  $("#ruil").innerHTML=ruilen.length?`<ul>${ruilen.slice(0,4).map(r=>`<li><b>${r.van}</b> → ${r.naar}: scheelt ± ${r.scheelt} kcal</li>`).join("")}</ul><p class="leeg" style="margin-top:10px">Alles geruild: ± ${bespaar} kcal minder, en je eet nog steeds gewoon mee.</p>`:'<p class="leeg">'+(tot?"Mooi licht gekozen. Hier valt weinig te ruilen.":"Tik iets aan, dan zie je hier welke ruil het meeste scheelt.")+"</p>";
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.tab){tab=t.dataset.tab;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b===t));teken();return;}
+  const id=t.dataset.plus||t.dataset.min;if(!id)return;
+  telling[id]=Math.max(0,(telling[id]||0)+(t.dataset.plus?1:-1));
+  t.parentElement.querySelector("output").textContent=telling[id];reken();
+});
+teken();reken();
+</script>
+</body>
+</html>
