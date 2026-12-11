@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caloriebehoefte berekenen: hoeveel kcal per dag om rustig af te vallen of te vermageren? | Lichter</title>
+<meta name="claude:search" content="Een gratis rekenhulp voor je caloriebehoefte: je vult geslacht, leeftijd, lengte, gewicht en hoe actief je bent in en ziet meteen hoeveel kcal je lichaam per dag gebruikt, een rustig getal om te minderen, een voorbeelddag in 3 maaltijden en hoeveel eiwit je ongeveer nodig hebt. Lichte lila kaarten, rekent live mee. Ook bekend als kcal-calculator of calorieën berekenen.">
+<meta name="description" content="Bereken in 1 minuut hoeveel kcal je lichaam per dag gebruikt en wat een rustig getal is om af te vallen of te vermageren. Met een voorbeelddag, eiwit per dag en een eerlijke ondergrens. Gratis, zonder e-mail.">
+<link rel="canonical" href="https://lichterafvallen-hub.github.io/tools/caloriebehoefte.html">
+<meta property="og:title" content="Caloriebehoefte berekenen: rustig afvallen of vermageren">
+<meta property="og:description" content="Hoeveel kcal gebruikt je lichaam per dag? Je ziet het meteen, met een rustig getal om te minderen en een voorbeelddag in 3 maaltijden.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="400e3aaf-27d7-4629-b9e2-d2922d3f3433" data-domains="lichterafvallen-hub.github.io"></script>
+<style>
+  :root{--bg:#f6f4fc;--card:#fff;--ink:#17161c;--soft:#5d5b66;--line:#e7e4f0;--lila:#d4c6fa;--lila-d:#6f45d6;--mint:#c9f2dd;--mint-d:#17875c;--geel:#f9df81;--koraal:#ffb7a1;--koraal-d:#c84a27;--r:18px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:760px;margin:0 auto;padding:28px 18px 64px}
+  a{color:var(--ink)}
+  .terug{margin:0 0 14px}
+  .terug a{font-weight:700;text-decoration:none;display:inline-block;padding:10px 0}
+  .kop small{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--lila-d);background:#ece5ff;padding:4px 10px;border-radius:99px}
+  h1{font-size:clamp(28px,6vw,40px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 10px}
+  .kop p{color:var(--soft);margin:0 0 18px;max-width:56ch}
+  h2{font-size:19px;line-height:1.3;margin:0 0 10px}
+  .kaart{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:16px}
+  .let{background:#fff7e0;border:1px solid #f1e2a8;border-radius:var(--r);padding:14px 16px;font-size:15px;margin:0 0 16px}
+  .let b{font-weight:700}
+  fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+  legend,.veld label{display:block;font-weight:600;margin:0 0 8px;padding:0}
+  .keus{display:grid;gap:8px}
+  .keus.twee{grid-template-columns:1fr 1fr}
+  .keus label{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#faf9fd;cursor:pointer;transition:border-color .2s,background .2s}
+  .keus input{position:absolute;opacity:0;width:1px;height:1px}
+  .keus .stip{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid #b9b5c6;background:#fff}
+  .keus input:checked+.stip{border-color:var(--lila-d);background:radial-gradient(circle,var(--lila-d) 0 45%,#fff 50%)}
+  .keus label:has(input:checked){border-color:var(--lila-d);background:#f3eeff}
+  .keus input:focus-visible+.stip{outline:3px solid var(--lila-d);outline-offset:2px}
+  .keus .t{display:block;font-weight:600;line-height:1.3}
+  .keus .u{display:block;font-size:14px;color:var(--soft);line-height:1.35}
+  .rij3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+  .veld{min-width:0}
+  .in{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:#faf9fd;min-height:48px;padding:0 12px}
+  .in:focus-within{border-color:var(--lila-d);box-shadow:0 0 0 3px #e6dcff}
+  .in input{flex:1;min-width:0;width:100%;border:0;background:transparent;font:inherit;font-size:16px;font-weight:600;color:var(--ink);padding:12px 0;outline:0;-moz-appearance:textfield}
+  .in input::-webkit-outer-spin-button,.in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .in span{color:var(--soft);font-size:15px;padding-left:4px}
+  .fout{color:var(--koraal-d);font-size:14px;margin:-8px 0 14px;min-height:0}
+  .uitslag{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;margin-top:16px}
+  .uitslag .label{font-size:14px;font-weight:600;color:var(--soft);margin:0}
+  .groot{font-size:clamp(34px,9vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:4px 0 4px;font-variant-numeric:tabular-nums}
+  .groot span{font-size:17px;font-weight:600;color:var(--soft);margin-left:4px;letter-spacing:0}
+  .zin{margin:0 0 16px}
+  .meter{position:relative;height:14px;border-radius:99px;background:#efedf5;margin:26px 0 8px}
+  .meter .vak{position:absolute;top:0;bottom:0;border-radius:99px;background:#7fd8ae;transition:left .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1)}
+  .meter .streep{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink);transition:left .4s cubic-bezier(.2,.8,.2,1)}
+  .meter .streep.grens{background:var(--koraal-d)}
+  .meter .streep i{position:absolute;bottom:100%;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;color:var(--soft);padding-bottom:2px}
+  .meter .streep.grens i{top:100%;bottom:auto;padding:2px 0 0}
+  .legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin:22px 0 16px}
+  .legenda b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+  .rijen{display:grid;gap:10px}
+  .blok{border-top:1px solid var(--line);padding-top:12px}
+  .blok h3{font-size:16px;margin:0 0 4px}
+  .blok p{margin:0}
+  .waarsch{background:#ffe9e1;border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:600;color:#8a2f14}
+  .dag{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+  .dag li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;background:#faf9fd;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .dag .m{font-weight:600}
+  .dag .k{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+  .dag .v{grid-column:1/-1;font-size:14px;color:var(--soft)}
+  .klein{font-size:14px;color:var(--soft)}
+  .cta{margin-top:16px;background:var(--lila);border-radius:var(--r);padding:20px}
+  .cta p{margin:0 0 14px}
+  .cta a{display:inline-flex;align-items:center;min-height:48px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:12px}
+  details{border-top:1px solid var(--line)}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;list-style-position:outside}
+  details p{margin:0 0 14px;color:var(--soft)}
+  .voet{font-size:13px;color:var(--soft);margin-top:22px}
+  .voet p{margin:0 0 8px}
+  .verberg{display:none}
+  @media (min-width:640px){.keus.vijf label{min-height:56px}}
+  @media (max-width:380px){.rij3{gap:8px}.in{padding:0 10px}.in span{font-size:14px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="kop">
+    <p class="terug"><a href="../index.html">← Lichter</a></p>
+    <small>Gratis rekenhulp</small>
+    <h1>Hoeveel kcal gebruikt jouw lichaam per dag?</h1>
+    <p>Vul 5 dingen in. Je ziet meteen je getal, een rustig getal om te minderen, een voorbeelddag en hoeveel eiwit je ongeveer nodig hebt. Zonder e-mail.</p>
+  </header>
+
+  <p class="let"><b>Eerst naar de huisarts</b> als je zwanger bent, borstvoeding geeft, jonger bent dan 18, een eetstoornis hebt (gehad) of een medische aandoening hebt. Deze rekenhulp is dan niet voor jou bedoeld.</p>
+
+  <form class="kaart" id="form" novalidate onsubmit="return false">
+    <fieldset>
+      <legend>Geslacht</legend>
+      <div class="keus twee">
+        <label><input type="radio" name="g" value="v" checked><span class="stip"></span><span class="t">Vrouw</span></label>
+        <label><input type="radio" name="g" value="m"><span class="stip"></span><span class="t">Man</span></label>
+      </div>
+    </fieldset>
+
+    <div class="rij3">
+      <div class="veld"><label for="leeftijd">Leeftijd</label><div class="in"><input id="leeftijd" type="number" inputmode="numeric" min="18" max="100" value="45" autocomplete="off"><span>jaar</span></div></div>
+      <div class="veld"><label for="lengte">Lengte</label><div class="in"><input id="lengte" type="number" inputmode="numeric" min="130" max="220" value="168" autocomplete="off"><span>cm</span></div></div>
+      <div class="veld"><label for="gewicht">Gewicht</label><div class="in"><input id="gewicht" type="number" inputmode="decimal" min="35" max="250" step="0.1" value="80" autocomplete="off"><span>kg</span></div></div>
+    </div>
+    <p class="fout" id="fout" role="alert"></p>
+
+    <fieldset style="margin-bottom:0">
+      <legend>Hoe actief ben je op een gewone week?</legend>
+      <div class="keus vijf">
+        <label><input type="radio" name="a" value="1.2"><span class="stip"></span><span><span class="t">Weinig beweging</span><span class="u">Zittend werk, bijna niet wandelen of sporten</span></span></label>
+        <label><input type="radio" name="a" value="1.375" checked><span class="stip"></span><span><span class="t">Licht actief</span><span class="u">Zittend werk, wel dagelijks een stuk wandelen of 1 tot 2 keer sporten</span></span></label>
+        <label><input type="radio" name="a" value="1.55"><span class="stip"></span><span><span class="t">Gemiddeld actief</span><span class="u">Veel op de been, of 3 tot 4 keer per week sporten</span></span></label>
+        <label><input type="radio" name="a" value="1.725"><span class="stip"></span><span><span class="t">Erg actief</span><span class="u">Lichamelijk werk, of bijna elke dag stevig sporten</span></span></label>
+        <label><input type="radio" name="a" value="1.9"><span class="stip"></span><span><span class="t">Zeer actief</span><span class="u">Zwaar lichamelijk werk én veel sporten</span></span></label>
+      </div>
+    </fieldset>
+  </form>
+
+  <section class="uitslag" id="uitslag" aria-live="polite">
+    <p class="label">Jouw getal</p>
+    <div class="groot" id="tdee">2.010<span>kcal per dag</span></div>
+    <p class="zin" id="tdeeZin">Je lichaam gebruikt ongeveer 2.010 kcal per dag. Eet je dat, dan blijf je ongeveer gelijk.</p>
+
+    <div class="meter" aria-hidden="true">
+      <div class="vak" id="mVak"></div>
+      <div class="streep grens" id="mGrens"><i id="mGrensT">1.200</i></div>
+      <div class="streep" id="mTdee"><i id="mTdeeT">2.010</i></div>
+    </div>
+    <div class="legenda" aria-hidden="true"><span><b style="background:#7fd8ae"></b>rustig minderen</span><span><b style="background:var(--ink)"></b>je getal</span><span><b style="background:var(--koraal-d)"></b>ondergrens</span></div>
+
+    <div class="rijen">
+      <div class="blok">
+        <h3>Rustig minderen</h3>
+        <p id="minder">Ongeveer 1.510 tot 1.710 kcal per dag. Dat is je getal min 300 tot 500 kcal.</p>
+        <p class="waarsch verberg" id="grensMelding"></p>
+      </div>
+      <div class="blok">
+        <h3>Een voorbeelddag</h3>
+        <p class="klein" id="dagIntro">Op ongeveer 1.600 kcal, verdeeld over 3 maaltijden.</p>
+        <ul class="dag" id="dag"></ul>
+        <p class="klein" style="margin-top:8px">Eet je tussendoor iets? Haal het dan van een maaltijd af.</p>
+      </div>
+      <div class="blok">
+        <h3>Eiwit per dag</h3>
+        <p id="eiwit">Ongeveer 96 gram eiwit per dag (1,2 gram per kilo).</p>
+        <p class="klein" style="margin-top:6px">Eiwit draagt bij tot het behoud van spiermassa. Dat is handig als je minder eet. Je vindt het in kwark, eieren, peulvruchten, vis, kip en tofu.</p>
+      </div>
+      <div class="blok">
+        <h3>Een gezond tempo</h3>
+        <p>±0,5 kg per week is een gezond tempo volgens het Voedingscentrum. Hoe snel het bij jou gaat, verschilt per persoon en per week.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Wat nu?</h2>
+    <p>Liever niet zelf elke dag rekenen? Bij de routes van Lichter zie je weekmenu's en plannen die op een rustig getal zijn gemaakt. Je kiest zelf, en je kunt eerst gratis kijken.</p>
+    <a href="../plannen.html" data-umami-event="calc-naar-plannen">Bekijk de routes</a>
+  </section>
+
+  <section class="kaart">
+    <h2>Vragen</h2>
+    <details>
+      <summary>Is 1.200 of 1.700 kcal te weinig of te veel?</summary>
+      <p>Dat hangt af van je lichaam en hoe actief je bent. Daarom rekent deze tool het voor jou uit. Kom je uit op 1.700 en lukt het niet? Kijk dan eerst of je goed meet (sausjes, drinken en olie tellen mee) voor je lager gaat. Onder ongeveer 1.200 kcal (vrouw) of 1.500 kcal (man) ga je niet zonder huisarts of diëtist.</p>
+    </details>
+    <details>
+      <summary>Kan ik te weinig eten en daardoor niet afvallen?</summary>
+      <p>Heel weinig eten houdt het niet tegen, maar het is lastig vol te houden. Je krijgt meer honger, je verliest makkelijker spieren en de kans op een eetbui wordt groter. Een kleiner verschil van 300 tot 500 kcal houd je langer vol.</p>
+    </details>
+    <details>
+      <summary>Klopt mijn smartwatch met wat ik verbruik?</summary>
+      <p>Horloges schatten het verbruik bij sporten vaak te hoog in. Tel die extra kcal liever niet helemaal mee. Kies hierboven het niveau dat bij een gewone week past en kijk na 2 tot 3 weken wat je gewicht doet.</p>
+    </details>
+  </section>
+
+  <div class="voet">
+    <p><b>Zo rekenen we.</b> Eerst je rustverbruik met de formule van Mifflin-St Jeor. Vrouw: 10 × gewicht (kg) + 6,25 × lengte (cm) − 5 × leeftijd − 161. Man: hetzelfde, maar + 5 in plaats van − 161. Dat getal keer je activiteit: 1,2 (weinig), 1,375 (licht), 1,55 (gemiddeld), 1,725 (erg) of 1,9 (zeer actief). Rustig minderen is dat getal min 300 tot 500 kcal. De voorbeelddag is 25% ontbijt, 35% lunch en 40% avondeten, afgerond op 50 kcal.</p>
+    <p>Het blijft een schatting: bij de meeste mensen zit het echte verbruik er tot zo'n 10% naast. Je gegevens blijven op je eigen telefoon of computer en worden nergens opgeslagen.</p>
+    <p><b>Bronnen.</b> Mifflin MD, St Jeor ST e.a., "A new predictive equation for resting energy expenditure in healthy individuals", American Journal of Clinical Nutrition, 1990. Gezondheidsraad, Voedingsnormen voor energie (2022) en eiwit (2021): 0,83 gram eiwit per kilo voor gezonde volwassenen. ESPEN-expertgroep (Deutz e.a., Clinical Nutrition, 2014): 1,0 tot 1,2 gram per kilo om spieren te behouden; wij rekenen met 1,2. Voedingscentrum: ±0,5 kg per week als gezond tempo. De ondergrens van ongeveer 1.200 kcal (vrouw) en 1.500 kcal (man) is een veelgebruikte grens om zonder begeleiding niet onder te gaan.</p>
+  </div>
+</main>
+
+<script>
+/*REKEN*/
+var ACT={"1.2":1.2,"1.375":1.375,"1.55":1.55,"1.725":1.725,"1.9":1.9};
+function rond(n,stap){return Math.round(n/stap)*stap;}
+function bereken(g,leeftijd,lengte,gewicht,factor){
+  var rust=10*gewicht+6.25*lengte-5*leeftijd+(g==="m"?5:-161);
+  var tdee=rust*factor;
+  var grens=g==="m"?1500:1200;
+  var hoog=tdee-300,laag=tdee-500;
+  var geknipt=laag<grens;
+  if(laag<grens)laag=grens;
+  if(hoog<grens)hoog=grens;
+  var onderGrens=tdee<=grens;
+  var doel=onderGrens?tdee:(laag+hoog)/2;
+  return{rust:Math.round(rust),tdee:rond(tdee,10),laag:rond(laag,10),hoog:rond(hoog,10),grens:grens,geknipt:geknipt,
+    geenRuimte:tdee-300<=grens,onderGrens:onderGrens,
+    dag:{ontbijt:rond(doel*.25,50),lunch:rond(doel*.35,50),avond:rond(doel*.40,50)},doel:rond(doel,50),
+    eiwit:Math.round(gewicht*1.2)};
+}
+/*EINDE*/
+(function(){
+  var $=function(s){return document.querySelector(s);};
+  var nl=function(n){return n.toLocaleString("nl-NL");};
+  function getal(id){var v=$(id).value.replace(",",".");return v===""?NaN:Number(v);}
+  function teken(){
+    var g=document.querySelector('input[name=g]:checked').value;
+    var f=ACT[document.querySelector('input[name=a]:checked').value];
+    var a=getal("#leeftijd"),l=getal("#lengte"),w=getal("#gewicht");
+    var fout="";
+    if(!(a>=1))fout="Vul je leeftijd in.";
+    else if(a<18)fout="Je bent jonger dan 18. Deze rekenhulp is voor volwassenen: vraag het je huisarts.";
+    else if(a>100)fout="Vul een leeftijd tot 100 jaar in.";
+    else if(!(l>=130&&l<=220))fout="Vul je lengte in centimeters in, tussen 130 en 220.";
+    else if(!(w>=35&&w<=250))fout="Vul je gewicht in kilo in, tussen 35 en 250.";
+    $("#fout").textContent=fout;
+    $("#uitslag").style.opacity=fout?".35":"";
+    if(fout)return;
+    var r=bereken(g,a,l,w,f);
+    $("#tdee").innerHTML=nl(r.tdee)+"<span>kcal per dag</span>";
+    $("#tdeeZin").textContent="Je lichaam gebruikt ongeveer "+nl(r.tdee)+" kcal per dag. Eet je dat, dan blijf je ongeveer gelijk.";
+    var m=$("#grensMelding");
+    if(r.onderGrens){
+      $("#minder").textContent="Je getal ligt al rond of onder de ondergrens van ongeveer "+nl(r.grens)+" kcal. Minder eten raden we hier niet aan.";
+    }else if(r.geenRuimte){
+      $("#minder").textContent="Ongeveer "+nl(r.grens)+" kcal per dag. Je getal min 300 tot 500 kcal komt onder de ondergrens uit, dus we houden "+nl(r.grens)+" kcal aan.";
+    }else if(r.geknipt){
+      $("#minder").textContent="Ongeveer "+nl(r.laag)+" tot "+nl(r.hoog)+" kcal per dag. Dat is je getal min 300 kcal, en niet lager dan "+nl(r.grens)+" kcal.";
+    }else{
+      $("#minder").textContent="Ongeveer "+nl(r.laag)+" tot "+nl(r.hoog)+" kcal per dag. Dat is je getal min 300 tot 500 kcal.";
+    }
+    if(r.geknipt){m.textContent="Ga niet lager dan ongeveer "+nl(r.grens)+" kcal zonder huisarts of diëtist.";m.classList.remove("verberg");}
+    else{m.classList.add("verberg");}
+    $("#dagIntro").textContent="Op ongeveer "+nl(r.doel)+" kcal, verdeeld over 3 maaltijden.";
+    $("#dag").innerHTML=
+      '<li><span class="m">Ontbijt</span><span class="k">± '+nl(r.dag.ontbijt)+' kcal</span><span class="v">Bijvoorbeeld magere kwark met havermout en fruit</span></li>'+
+      '<li><span class="m">Lunch</span><span class="k">± '+nl(r.dag.lunch)+' kcal</span><span class="v">Bijvoorbeeld volkoren brood met ei of kip, en rauwkost</span></li>'+
+      '<li><span class="m">Avondeten</span><span class="k">± '+nl(r.dag.avond)+' kcal</span><span class="v">Bijvoorbeeld een half bord groente, vis of kip en aardappelen of rijst</span></li>';
+    $("#eiwit").textContent="Ongeveer "+r.eiwit+" gram eiwit per dag (1,2 gram per kilo lichaamsgewicht).";
+    var max=r.tdee*1.12,pct=function(x){return Math.max(0,Math.min(100,x/max*100))+"%";};
+    $("#mVak").style.left=pct(r.laag);$("#mVak").style.width=Math.max(1,(r.hoog-r.laag)/max*100)+"%";
+    $("#mGrens").style.left=pct(r.grens);$("#mGrensT").textContent=nl(r.grens);
+    $("#mTdee").style.left=pct(r.tdee);$("#mTdeeT").textContent=nl(r.tdee);
+  }
+  $("#form").addEventListener("input",teken);
+  $("#form").addEventListener("change",teken);
+  teken();
+})();
+</script>
+</body>
+</html>
