@@ -11,6 +11,15 @@
 <meta property="og:description" content="Tik aan wat je eet bij de gourmet, de borrel en op oudjaar. Je ziet meteen de kcal, de wandelminuten en de ruil die het lichter maakt.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../favicon.svg">
+<script>
+/* Eigen apparaat niet meetellen: open deze pagina met ?niet-tellen=1. Moet vóór het Umami-script staan. */
+if(new URLSearchParams(location.search).get("niet-tellen")==="1"){
+  let gelukt=true;try{localStorage.setItem("umami.disabled","1")}catch(e){gelukt=false}
+  document.addEventListener("DOMContentLoaded",()=>{const m=document.createElement("p");m.className="melding";m.setAttribute("role","status");
+    m.textContent=gelukt?"Gelukt. Bezoeken met deze browser tellen niet meer mee op Lichter.":"Niet gelukt: deze browser bewaart niets. Probeer het buiten een privévenster.";
+    document.querySelector("main").prepend(m)});
+}
+</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="400e3aaf-27d7-4629-b9e2-d2922d3f3433" data-domains="lichterafvallen-hub.github.io"></script>
 <style>
   :root{--bg:#f6f4fc;--card:#fff;--ink:#17161c;--soft:#5d5b66;--line:#e7e4f0;--lila:#d4c6fa;--lila-d:#6f45d6;--mint:#c9f2dd;--mint-d:#17875c;--koraal:#ffb7a1;--koraal-d:#c84a27;--r:18px}
@@ -51,6 +60,14 @@
   .cta p{margin:0 0 12px}
   .cta a{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:12px}
   .voet{font-size:13px;color:var(--soft);margin-top:22px}
+  .melding{margin:0 0 18px;background:var(--mint);color:#0f5c3e;font-weight:600;border-radius:12px;padding:12px 16px}
+  .deel,.deel-keuze>*{font:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:44px;padding:11px 18px;border-radius:12px;border:1px solid var(--ink);cursor:pointer;text-decoration:none}
+  .deel,.deel-keuze a{background:var(--ink);color:#fff}
+  .deel-keuze{flex-basis:100%;display:flex;gap:8px;justify-content:flex-end}
+  .deel-keuze button{background:var(--card);color:var(--ink)}
+  .deel[hidden],.deel-keuze[hidden]{display:none}
+  .deel:focus-visible,.deel-keuze>*:focus-visible{outline:3px solid var(--lila-d);outline-offset:2px}
+  @media (max-width:640px){main{padding-bottom:210px}.balk-in{gap:8px 12px}.wandel{order:1;flex-basis:100%}.deel{padding:11px 14px}.deel-keuze{order:2}.deel-keuze>*{flex:1;text-align:center}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -92,6 +109,8 @@
   <div class="balk-in">
     <div class="totaal" id="totaal">0<span>kcal</span></div>
     <div class="wandel" id="wandel">Tik hierboven aan wat je eet.</div>
+    <button class="deel" id="deel" type="button" hidden>Stuur mijn bord door</button>
+    <div class="deel-keuze" id="deelKeuze" hidden><a id="deelWa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a><button id="deelKopie" type="button">Kopieer</button></div>
   </div>
 </div>
 
@@ -131,6 +150,7 @@ const DATA={
     {id:"advocaat",n:"Glas advocaat met slagroom",k:190,s:"zwaar",r:"bubbel"},
     {id:"gluhwein",n:"Glas glühwein",k:160,s:"zwaar",r:"bubbel"}]}
 };
+const DEEL_URL="https://lichterafvallen-hub.github.io/tools/feestdagen-teller.html?utm_source=doorgestuurd";let deelTekst="";
 const telling={};let tab="gourmet";
 const alle={};Object.values(DATA).forEach(g=>g.items.forEach(i=>alle[i.id]=i));
 const $=s=>document.querySelector(s);
@@ -145,6 +165,10 @@ function reken(){
   $("#totaal").innerHTML=Math.round(tot).toLocaleString("nl-NL")+"<span>kcal</span>";
   const min=Math.round(tot/5);
   $("#wandel").innerHTML=tot?`Dat is ongeveer <b>${min>=60?Math.floor(min/60)+" uur "+(min%60)+" min":min+" min"}</b> wandelen.`:"Tik hierboven aan wat je eet.";
+  deelTekst="Mijn feestbord: ongeveer "+Math.round(tot).toLocaleString("nl-NL")+" kcal. Wat ligt er op dat van jou?";
+  $("#deel").hidden=!tot;if(!tot)$("#deelKeuze").hidden=true;
+  $("#deelWa").href="https://wa.me/?text="+encodeURIComponent(deelTekst+" "+DEEL_URL);
+  $("#deelKopie").textContent="Kopieer";
   ruilen.sort((a,b)=>b.scheelt-a.scheelt);
   const bespaar=ruilen.reduce((s,r)=>s+r.scheelt,0);
   $("#ruil").innerHTML=ruilen.length?`<ul>${ruilen.slice(0,4).map(r=>`<li><b>${r.van}</b> → ${r.naar}: scheelt ± ${r.scheelt} kcal</li>`).join("")}</ul><p class="leeg" style="margin-top:10px">Alles geruild: ± ${bespaar} kcal minder, en je eet nog steeds gewoon mee.</p>`:'<p class="leeg">'+(tot?"Mooi licht gekozen. Hier valt weinig te ruilen.":"Tik iets aan, dan zie je hier welke ruil het meeste scheelt.")+"</p>";
@@ -155,6 +179,21 @@ document.addEventListener("click",e=>{
   const id=t.dataset.plus||t.dataset.min;if(!id)return;
   telling[id]=Math.max(0,(telling[id]||0)+(t.dataset.plus?1:-1));
   t.parentElement.querySelector("output").textContent=telling[id];reken();
+});
+/* Alleen het totaal en de link gaan mee. Het event zegt alleen via welke weg er gedeeld is. */
+const gedeeld=via=>{if(window.umami)umami.track("teller-gedeeld",{via})};
+$("#deel").addEventListener("click",async()=>{
+  if(navigator.share){
+    try{await navigator.share({text:deelTekst,url:DEEL_URL});gedeeld("deelmenu");return}
+    catch(e){if(e.name==="AbortError")return}
+  }
+  $("#deelKeuze").hidden=false;$("#deelWa").focus();
+});
+$("#deelWa").addEventListener("click",()=>gedeeld("whatsapp"));
+$("#deelKopie").addEventListener("click",async e=>{
+  const k=e.currentTarget;
+  try{await navigator.clipboard.writeText(deelTekst+" "+DEEL_URL);k.textContent="Gekopieerd";gedeeld("kopie")}
+  catch(_){k.textContent="Kopiëren lukt niet"}
 });
 teken();reken();
 </script>
