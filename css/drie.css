@@ -133,7 +133,7 @@ img[src*="foto/zalm-"],img[src*="foto/kipbord-"],img[src*="foto/omelet-"],img[sr
 .deelrij{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center}.daglijst li{padding:12px 0;border-top:1px solid var(--lijn)}.daglijst b{display:block}
 
 .door{position:sticky;bottom:0;z-index:7;padding:10px var(--x) max(10px,env(safe-area-inset-bottom));background:var(--licht)}.door .knop{width:100%}
-.voet{background:var(--teal);color:#dbe7e8;padding:24px var(--x) 20px;font-size:1.125rem}.voet ul{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}.voet a{color:#fff;padding:8px 0}.voet li a{display:inline-flex;align-items:center;min-height:48px;padding:0}
+.voet{background:var(--teal);color:#dbe7e8;padding:24px var(--x) 20px;font-size:1.125rem}.voet ul{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}.voet a{color:#fff;padding:8px 0}.voet li a{display:inline-flex;align-items:center;min-height:48px;padding:0}.sociaal{border-top:1px solid #3a5a60;padding-top:8px}.sociaal a{gap:10px;font-weight:700;text-decoration:none}.sociaal svg{flex:none}
 
 /* beweging. Zonder script of bij "minder beweging" staat alles meteen in de eindstand */
 @media (prefers-reduced-motion:no-preference){
