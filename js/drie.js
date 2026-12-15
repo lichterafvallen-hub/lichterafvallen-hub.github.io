@@ -108,6 +108,18 @@ document.addEventListener('click', e => {
 addEventListener('beforeprint', () => { const d = $('details#halen'); if (d) d.open = true; });
 document.addEventListener('keydown', e => { const m = $('.menu[open]'); if (e.key === 'Escape' && m) { m.open = false; $('summary', m).focus(); } });
 
+/* ---------- startgids: aanmelden bij Brevo, net als bij Glans. Eén formulier; het vinkje vult het veld TIPS. Daarna naar de bedankpagina ----------
+   Buiten de echte site, of zolang BREVO_LICHTER_URL nog niet is ingevuld, sturen we niets en tonen we alleen de bevestiging. Zonder JavaScript gaat het formulier gewoon naar Brevo. */
+$$('form.aanmeld').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault(); if (f.email_address_check && f.email_address_check.value) return;
+  const tips = f.TIPS && f.TIPS.checked ? 'ja' : 'nee';
+  if (!location.hostname.endsWith('github.io') || f.action.includes('BREVO_LICHTER_URL')) { f.classList.add('klaar'); return; }
+  const b = $('button[type=submit]', f); if (b) { b.disabled = true; b.textContent = 'Even geduld…'; }
+  const ga = () => location.href = 'bedankt-gids.html?tips=' + tips;
+  const doel = tips === 'ja' && f.dataset.tips ? f.dataset.tips : f.action;
+  fetch(doel + (doel.includes('?') ? '&' : '?') + 'isAjax=1', {method: 'POST', body: new FormData(f), mode: 'no-cors'}).then(ga, ga);
+}));
+if ($('#geen-tips') && new URLSearchParams(location.search).get('tips') === 'nee') $('#geen-tips').hidden = false;
 /* ---------- losse pagina's: vinkjes van de startgids, wissen, contact ---------- */
 const gids = () => JSON.parse(weet('lichter-gids') || '{}'), telgids = () => { const t = $('#gids-tel'); if (t) t.textContent = $$('.dag input:checked').length + ' van de 7 dagen gedaan'; };
 const weg = k => { try { localStorage.removeItem(k); } catch {} };
