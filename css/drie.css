@@ -193,3 +193,19 @@ img[src*="foto/zalm-"],img[src*="foto/kipbord-"],img[src*="foto/omelet-"],img[sr
 .funnel .eerst>.klein:first-of-type{margin-top:10px;font-size:1rem}.twijfel{margin-top:6px}.twijfel .naar{margin-top:0;font-size:1.1875rem}
 .funnel .plan{display:block}.funnel .plan p{margin-top:6px}.funnel #voorwie p+p{margin-top:10px}
 .funnel .punten{list-style:disc;padding-left:1.2em;margin-top:10px}.funnel .punten li{margin-top:8px;line-height:1.4}.funnel #disclaimer a{display:inline-block;padding:10px 0}
+/* startgids: aanmelden (Brevo). Formulier meteen in het eerste scherm; het vinkje staat nooit vooraf aan */
+.gids-aan h1{font-size:clamp(2rem,8.4vw,3.25rem)}.gids-aan .belofte{max-width:34rem}
+.aanmeld{margin-top:16px;max-width:34rem}.aanmeld .velden{display:grid;gap:10px}.aanmeld label[for]{font-weight:700}
+.aanmeld input[type=email]{display:block;width:100%;min-height:58px;border:2px solid var(--teal);border-radius:12px;background:#fff;font:inherit;color:inherit;padding:10px 16px}
+.aanmeld .check{border-bottom:0;padding:4px 0;font-size:1.0625rem;line-height:1.4}.aanmeld .check small{display:block;margin-top:4px;font-size:1rem;color:var(--grijs)}.aanmeld .check a{text-underline-offset:3px}
+.aanmeld .knop{width:100%;border:0;cursor:pointer}.aanmeld .knop[disabled]{opacity:.7;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.aanmeld .gelukt{display:none;font-weight:700;font-size:1.25rem}form.klaar .velden{display:none}form.klaar .gelukt{display:block}
+.gids-open #regels>div{display:grid;gap:4px}.gids-open #regels h3{margin-top:14px}.gids-open .punten{list-style:disc;padding-left:1.2em}.gids-open .punten li{margin-top:6px}.gids-open #dag1 p b{font-weight:700}
+.bedankt p+p{margin-top:10px}
+@media (min-width:900px){.aanmeld .knop{width:auto;justify-self:start}.gids-open #regels>div{grid-template-columns:repeat(3,1fr);gap:28px}}
+/* test.html: klein e-mailblok boven de testknoppen. Rustig (geen rode knop), zodat de tests de hoofdactie blijven */
+.aanmeld.kort{margin-top:14px;padding:12px 14px 14px;border:2px solid var(--lijn);border-radius:14px;background:#fff;max-width:34rem}.aanmeld.kort .velden{gap:8px}
+.aanmeld.kort .vraag{font-weight:700;line-height:1.3}.aanmeld.kort input[type=email]{min-height:50px}.aanmeld.kort .check{min-height:0;font-size:1rem;line-height:1.35}.aanmeld.kort .check small{display:inline;margin:0}
+.aanmeld .stuur{min-height:48px;padding:8px 22px;border:2px solid var(--teal);border-radius:999px;background:none;color:var(--teal);font:700 1.0625rem/1.2 var(--t);cursor:pointer;justify-self:start}.aanmeld .stuur[disabled]{opacity:.7;cursor:wait}
+.aanmeld.kort .gelukt{font-size:1.125rem}
