@@ -530,7 +530,7 @@
     if (!ber) { fout.hidden = false; f.bericht.focus(); return; }
     fout.hidden = true;
     const body = ber + (naam ? "\n\nGroet,\n" + naam : "");
-    location.href = "mailto:lichter.afvallen@gmail.com?subject=" + encodeURIComponent(ond + " (via Lichter)") + "&body=" + encodeURIComponent(body);
+    location.href = "contact.html";
   });
 })();
 
