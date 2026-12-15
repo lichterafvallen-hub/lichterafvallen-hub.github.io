@@ -101,7 +101,7 @@ h1,h2,h3,.naam>b,.tab b{font-family:var(--k);font-weight:400;line-height:1.04;le
 .lino{display:block;aspect-ratio:1;object-fit:contain}
 .maak .met{min-height:92px}.maak .lino{float:right;width:84px;height:84px;margin:0 0 4px 12px}.oefen .lino{float:right;width:132px;height:132px;margin:-6px 0 4px 10px}.oefen li{display:flow-root}
 .voorop{display:block;text-decoration:none;margin:18px 0 8px}.voorop img{width:100%;height:min(44svh,340px);object-fit:cover}.voorop b{display:block;text-wrap:balance;font:400 1.875rem/1.1 var(--k);margin-top:12px}.voorop span{display:block;margin-top:4px}.rijen+h2{margin-top:36px}
-.hierna{display:flow-root}.hierna .rijen{clear:both}.hierna>.lino{float:right;width:104px;height:104px;margin:-26px 0 6px 12px}
+.getekend{display:flow-root}.getekend>.lino{float:right;width:96px;height:96px;margin:-8px 0 6px 12px}.hierna{display:flow-root}.hierna .rijen{clear:both}.hierna>.lino{float:right;width:104px;height:104px;margin:-26px 0 6px 12px}
 /* koele foto's een tikje warmer, zodat alles bij hetzelfde licht hoort */
 img[src*="foto/zalm-"],img[src*="foto/kipbord-"],img[src*="foto/omelet-"],img[src*="foto/biefstuk-"],img[src*="foto/witvis-"],img[src*="foto/stoel-"],img[src*="foto/rekken-"],img[src*="foto/muur-"],img[src*="foto/been-"],img[src*="foto/keto-erbij-"]{filter:sepia(.22) saturate(1.18)}
 .oefen.enkel li{padding-left:0}.oefen.enkel li:before{display:none}
