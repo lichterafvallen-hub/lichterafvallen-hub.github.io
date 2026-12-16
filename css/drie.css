@@ -186,13 +186,40 @@ img[src*="foto/zalm-"],img[src*="foto/kipbord-"],img[src*="foto/omelet-"],img[sr
 .portie{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.portie b{margin-right:4px}.portie button{min-height:48px;padding:4px 13px;border:2px solid var(--inkt);border-radius:999px;background:none;color:inherit;font:600 1.125rem/1.1 var(--t);cursor:pointer}.portie button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.meer{flex-basis:100%;line-height:1.35}.meer a{font-weight:700;text-underline-offset:4px}
 @media (min-width:900px){.hallo{padding:36px var(--x) 44px}.hallo h1{font-size:clamp(3.5rem,6vw,6rem);max-width:none}.hallo p{font-size:1.5rem;margin-top:16px}.manieren{display:grid;grid-template-columns:repeat(3,1fr)}.manier{grid-template-columns:1fr;grid-template-rows:32svh 1fr}.manier .zeg{padding:26px 28px 34px var(--x);align-self:start}.manier h2{font-size:clamp(2.5rem,3.4vw,3.5rem)}.manier p{font-size:1.375rem}.manier .naar{font-size:1.25rem;padding:8px 24px;margin-top:18px}[data-open] .knop{width:auto}.kaarten{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}.kaarten .plan{flex-direction:column;border:0}}
 @media print{@page{margin:16mm}body{background:#fff;color:#000;font-size:11pt}.top,.baan,.voet,.door,.groot,.reclame,.verder,#lezen,.eters,.portie,.plan,.klein,.meerlezen,#plannen,#week .rijen,.skip,.belofte,.lino{display:none!important}.pagina{overflow:visible}.open,.deel,.open .tekst{display:block;background:none;padding:0 0 12pt}.nodig label,.halen label{min-height:0;padding:3pt 0}.open h1,.deel h2{font-size:20pt}.nodig{columns:2}.maak li{padding-bottom:5pt}.let{font-size:10pt}.let a{display:none}}
-/* test.html: de funnel uit de link in bio. Licht, de knoppen in het eerste scherm */
-.funnel .eerst{padding-top:18px}.funnel h1{font-size:min(2.25rem,9.4vw);line-height:1.04}.funnel .sub{margin-top:6px;line-height:1.3}
-.tests{display:grid;gap:10px;margin-top:14px;max-width:34rem}.tests a{display:block;padding:12px 18px 13px;border-radius:14px;border-left:10px solid var(--kleur);background:var(--rood);color:#fff;text-decoration:none;transition:transform .15s ease-out}.tests a:active{transform:scale(.98)}
-.tests b{display:block;font:700 1.1875rem/1.2 var(--t)}.tests small{display:block;margin-top:3px;font-size:1rem;line-height:1.3;color:#fff4ef}
-.funnel .eerst>.klein:first-of-type{margin-top:10px;font-size:1rem}.twijfel{margin-top:6px}.twijfel .naar{margin-top:0;font-size:1.1875rem}
-.funnel .plan{display:block}.funnel .plan p{margin-top:6px}.funnel #voorwie p+p{margin-top:10px}
-.funnel .punten{list-style:disc;padding-left:1.2em;margin-top:10px}.funnel .punten li{margin-top:8px;line-height:1.4}.funnel #disclaimer a{display:inline-block;padding:10px 0}
+/* test.html: de funnel uit de link in bio en video's (16 dec). Foto, één kop, per test een witte kaart met één grote donkere knop.
+   Geen rood behalve het Reclame-label. Waarschuwingen rustig en lager, maar helemaal leesbaar */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.funnel{background:var(--licht)}
+.welkom .foto{margin:0;height:min(22svh,200px);min-height:140px;overflow:hidden;background:var(--zacht,#dfe7d6)}.welkom .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.welkom .zeg{padding:18px var(--x) 2px}.welkom h1{font-size:clamp(2.125rem,9.4vw,3.75rem);line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+.welkom p{margin-top:10px;font-size:1.25rem;line-height:1.4;max-width:34ch}.welkom .kort{font-size:1.0625rem;margin-top:6px}.welkom .kort a{display:inline-block;padding:8px 0;color:var(--grijs);text-underline-offset:4px}
+.funnel .kaartjes{padding-top:14px}
+.tests{display:grid;gap:18px;max-width:36rem}
+.test{display:grid;grid-template-columns:84px 1fr;gap:12px 14px;padding:16px 16px 14px;background:#fff;border-radius:18px;border-top:8px solid var(--kleur);box-shadow:0 1px 0 var(--lijn);scroll-margin-top:16px}
+.test img{width:84px;height:84px;object-fit:cover;border-radius:12px}
+.test .wat{align-self:center;min-width:0}.test h2{font-size:clamp(1.375rem,6.2vw,2rem);line-height:1.05;hyphens:none}.test .wat p{margin-top:6px;font-size:1.125rem;line-height:1.35}
+.testprijs{grid-column:1/-1;margin:0;font-size:1.0625rem;line-height:1.4}.feit{grid-column:1/-1;margin:0;font-size:1rem;line-height:1.4;color:var(--grijs)}.feit div{display:grid;grid-template-columns:5.6em 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--lijn)}.feit dt{font-weight:700;color:var(--inkt)}.feit dd{margin:0}.feit a{color:var(--inkt);text-underline-offset:3px}
+.kies{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:62px;padding:12px 22px;border-radius:999px;background:var(--teal);color:#fff;font:700 1.25rem/1.2 var(--t);text-align:center;text-decoration:none;-webkit-user-select:none;user-select:none;transition:transform .15s ease-out,background-color .15s ease-out}
+.kies:active{transform:scale(.98)}@media (hover:hover){.kies:hover{background:#0b2428}}
+.adregel,.test .meer{grid-column:1/-1;margin:0;font-size:1rem;line-height:1.35;color:var(--grijs)}.adregel{margin-top:-4px}.test .meer a{display:inline-block;padding:6px 0;color:var(--inkt);text-underline-offset:3px}
+.funnel .ad{color:var(--rood);font-size:.875rem;font-weight:700;line-height:1.4;padding:0 6px}
+.twijfel{margin-top:20px;font-size:1.125rem}.twijfel .naar{margin-top:0;font-size:1.1875rem}
+.gidsblok{padding-top:30px}.gidsblok h2,.funnel .rustig h2{font-size:clamp(1.625rem,6.6vw,2.125rem)}.gidsblok>p{max-width:36rem}
+.funnel .rustig{padding-top:30px;font-size:1.0625rem;line-height:1.45;color:var(--grijs)}.funnel .rustig b,.funnel .rustig h2{color:var(--inkt)}.funnel .rustig>p,.funnel .rustig .punten{max-width:40rem}.funnel .rustig p+p{margin-top:10px}
+.funnel .rustig .kern{color:var(--inkt);font-weight:600;padding:10px 14px;border-left:4px solid var(--lijn);background:#fff;border-radius:0 10px 10px 0}
+.funnel .punten{list-style:disc;padding-left:1.2em;margin-top:10px}.funnel .punten li{margin-top:8px}.funnel #disclaimer a,.funnel #voorwie a{display:inline-block;padding:6px 0;text-underline-offset:3px}
+.funnel .rustig+.rustig{padding-top:10px}
+@media (min-width:900px){
+.funnel{--rand:max(var(--x),calc((100% - 1240px) / 2))}
+.welkom{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:44px var(--rand) 8px;gap:56px}.welkom .zeg{order:-1;padding:0}.welkom .foto{height:380px;border-radius:22px}
+.funnel .kaartjes,.funnel .gidsblok,.funnel .rustig{padding-left:var(--rand);padding-right:var(--rand)}.funnel .kaartjes>*,.funnel .gidsblok>*,.funnel .rustig>*{max-width:none}
+.funnel .kaartjes{padding-top:40px}
+.tests{grid-template-columns:repeat(3,1fr);gap:24px}.test{grid-template-columns:1fr;grid-row:span 7;grid-template-rows:subgrid;row-gap:12px;padding:0 0 18px;overflow:hidden}.test>*:not(img),.test .meer,.test .adregel{margin-left:22px;margin-right:22px}
+.test img{width:100%;height:220px;border-radius:0}.test .wat{align-self:start}.testprijs{align-self:start}
+.gidsblok,.funnel .rustig{padding-top:48px;padding-bottom:40px}.funnel .gidsblok>p{max-width:40rem}.gidsblok .aanmeld.kort{max-width:36rem}
+.funnel .rustig>p,.funnel .rustig .punten{max-width:46rem}
+}
+@media (prefers-reduced-motion:reduce){.kies{transition:none}}
 /* startgids: aanmelden (Brevo). Formulier meteen in het eerste scherm; het vinkje staat nooit vooraf aan */
 .gids-aan h1{font-size:clamp(2rem,8.4vw,3.25rem)}.gids-aan .belofte{max-width:34rem}
 .aanmeld{margin-top:16px;max-width:34rem}.aanmeld .velden{display:grid;gap:10px}.aanmeld label[for]{font-weight:700}
@@ -204,8 +231,9 @@ img[src*="foto/zalm-"],img[src*="foto/kipbord-"],img[src*="foto/omelet-"],img[sr
 .gids-open #regels>div{display:grid;gap:4px}.gids-open #regels h3{margin-top:14px}.gids-open .punten{list-style:disc;padding-left:1.2em}.gids-open .punten li{margin-top:6px}.gids-open #dag1 p b{font-weight:700}
 .bedankt p+p{margin-top:10px}
 @media (min-width:900px){.aanmeld .knop{width:auto;justify-self:start}.gids-open #regels>div{grid-template-columns:repeat(3,1fr);gap:28px}}
-/* test.html: klein e-mailblok boven de testknoppen. Rustig (geen rode knop), zodat de tests de hoofdactie blijven */
+/* test.html: klein e-mailblok onder de testkaarten. Rustig (geen rode knop), zodat de tests de hoofdactie blijven */
 .aanmeld.kort{margin-top:14px;padding:12px 14px 14px;border:2px solid var(--lijn);border-radius:14px;background:#fff;max-width:34rem}.aanmeld.kort .velden{gap:8px}
 .aanmeld.kort .vraag{font-weight:700;line-height:1.3}.aanmeld.kort input[type=email]{min-height:50px}.aanmeld.kort .check{min-height:0;font-size:1rem;line-height:1.35}.aanmeld.kort .check small{display:inline;margin:0}
 .aanmeld .stuur{min-height:48px;padding:8px 22px;border:2px solid var(--teal);border-radius:999px;background:none;color:var(--teal);font:700 1.0625rem/1.2 var(--t);cursor:pointer;justify-self:start}.aanmeld .stuur[disabled]{opacity:.7;cursor:wait}
 .aanmeld.kort .gelukt{font-size:1.125rem}
+.delen{padding-top:4px;padding-bottom:4px}.delen .naar{padding-left:44px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%2325D366%27 d=%27M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z%27/%3E%3C/svg%3E") left center/32px no-repeat}
