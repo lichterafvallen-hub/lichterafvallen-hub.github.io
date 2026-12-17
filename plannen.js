@@ -4,7 +4,7 @@ export const PLANNEN = {
   "belofte": "De aanbieder zegt dat je met het menu het gewicht bereikt dat je wilt. Dat kan niemand vooraf weten.",
   "naam": "Mijn Keto Menu",
   "route": "keto",
-  "img": "img/prod/mkm.webp",
+  "img": "foto/keto-mag-900.webp",
   "fit": true,
   "door": "HappyHealthy.nl",
   "vorm": "Online keto-menu op maat",
@@ -39,7 +39,7 @@ export const PLANNEN = {
   "belofte": "De aanbieder zegt dat het goed werkt, ook als je niet beweegt. Wij beloven dat niet.",
   "naam": "Keto Brons Plan",
   "route": "keto",
-  "img": "img/prod/ketobrons.webp",
+  "img": "foto/broccoli-weegschaal-900.webp",
   "door": "Ketogeen.com",
   "vorm": "Online keto-plan",
   "prijsWeek": "",
@@ -71,7 +71,7 @@ export const PLANNEN = {
   "belofte": "Afvallen zonder iets te verbieden, met een plan dat volgens de aanbieder past bij je gewoontes. Je doel vul je zelf in bij de quiz.",
   "naam": "WegMetDieKilos",
   "route": "afvallen",
-  "img": "img/prod/wmdk.webp",
+  "img": "foto/stel-900.webp",
   "door": "WegMetDieKilos",
   "vorm": "App met digitale hulp",
   "prijsWeek": "",
@@ -102,7 +102,7 @@ export const PLANNEN = {
   "belofte": "De aanbieder belooft 'meerdere kilo's per week'. Dat is sneller dan het Voedingscentrum gezond vindt.",
   "naam": "Afslank Receptenbijbel",
   "route": "recepten",
-  "img": "img/prod/recepten.webp",
+  "img": "foto/kookboek-900.webp",
   "fit": true,
   "door": "Oscar Helm (HappyHealthy.nl)",
   "vorm": "Receptenboek (pdf of papier)",
@@ -134,7 +134,7 @@ export const PLANNEN = {
   "belofte": "Geen belofte over kilo's. Het gaat om rustig bewegen, ontspannen en lenig blijven.",
   "naam": "Happy with Yoga",
   "route": "bewegen",
-  "img": "img/prod/yoga.webp",
+  "img": "foto/mat-900.webp",
   "door": "Happy with Yoga",
   "vorm": "Online yoga-platform",
   "prijsWeek": "",
@@ -163,7 +163,7 @@ export const PLANNEN = {
   "belofte": "Geen belofte over kilo's. Je leert de basis van yoga, voor meer rust en een sterker lijf.",
   "naam": "Yoga Stap voor Stap",
   "route": "bewegen",
-  "img": "img/prod/yogastart.webp",
+  "img": "foto/rekken-900.webp",
   "door": "Happy with Yoga",
   "vorm": "Online videocursus",
   "prijsWeek": "€ 57",
@@ -193,7 +193,7 @@ export const PLANNEN = {
   "belofte": "Geen belofte over kilo's, wel grote beloftes over energie en gezondheid. Qigong is rustig bewegen, geen behandeling.",
   "naam": "Qigong en meditatie",
   "route": "bewegen",
-  "img": "img/prod/qigong.webp",
+  "img": "foto/wandelen-900.webp",
   "door": "Eenvoudige Qigong",
   "vorm": "Online videoworkshop",
   "prijsWeek": "",
@@ -223,7 +223,7 @@ export const PLANNEN = {
   "belofte": "De aanbieder belooft 'tot wel 10 kilo spieren in 8 weken'. Dat is voor de meeste mensen niet realistisch.",
   "naam": "Gespierde God",
   "route": "bewegen",
-  "img": "img/prod/gespierd.webp",
+  "img": "foto/veters-900.webp",
   "door": "Gespierdegod.nl",
   "vorm": "E-book met trainingsschema's",
   "prijsWeek": "€ 39,97",
@@ -253,7 +253,7 @@ export const PLANNEN = {
 };
 export const productblok = function blok(k, v, weg) {
   const li = a => a.map(x => '<li>' + x + '</li>').join('');
-  return `<section class="open artikel k-${v.pad}"><figure class="groot heel"><img src="${v.img}" width="800" height="600" alt="${v.naam}: plaatje van de aanbieder"></figure><div class="tekst"><p><b class="ad">Reclame</b></p><h1>${v.naam}</h1><p class="belofte">${v.wat}</p></div></section>
+  return `<section class="open artikel k-${v.pad}"><figure class="groot"><img src="${v.img}" width="900" height="600" alt=""><figcaption>Sfeerfoto van Lichter, niet uit het product.</figcaption></figure><div class="tekst"><p><b class="ad">Reclame</b></p><h1>${v.naam}</h1><p class="belofte">${v.wat}</p></div></section>
 <article class="lees k-${v.pad}">
 <section><h2>Wat kost het?</h2><p class="prijs">${v.prijs}</p><p>${v.betalen}. Je koopt bij ${v.door || 'de aanbieder'}, niet bij ons. ${v.commissie}</p></section>
 <section><h2>Let hier op</h2><ul>${li(v.let)}</ul></section>

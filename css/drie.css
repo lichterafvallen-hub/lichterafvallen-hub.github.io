@@ -242,3 +242,35 @@ img[src*="foto/zalm-"],img[src*="foto/kipbord-"],img[src*="foto/omelet-"],img[sr
 .vanavond{background:var(--licht);padding:22px var(--x) 6px;border-bottom:1px solid var(--lijn)}.vanavond h2{font-size:1.875rem;line-height:1.05}.vanavond>p{margin-top:6px}.vanavond .rijen{margin-top:10px}.vanavond .meerlezen a{padding-left:0}
 .koken>.kcal{grid-column:1/-1;margin-top:-2px;font-size:1rem}
 .extras h2{font-size:1.875rem;line-height:1.05}.extras h3{margin-top:18px;font-size:1.25rem}.extras p{margin-top:6px;max-width:38em}
+/* 17 dec: leeskaarten. Hele kaart is aan te tikken, met een duidelijke "Lees het artikel" */
+.leeskaarten{display:grid;gap:12px;margin:14px 0 6px;padding:0;list-style:none}
+.leeskaart{display:flex;gap:14px;align-items:flex-start;min-height:96px;padding:12px;background:#fff;border:1px solid var(--lijn);border-radius:10px;color:inherit;text-decoration:none}
+.leeskaart:hover,.leeskaart:focus-visible{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.leeskaart img{flex:none;width:84px;height:84px;object-fit:cover;border-radius:6px;background:var(--zacht,#eee)}
+.leeskaart>span{display:flex;flex-direction:column;min-width:0}
+.leeskaart b{font-size:1.1875rem;line-height:1.25}
+.leeskaart small{margin-top:4px;font-size:1rem;line-height:1.35}
+.leeskaart em,.voorop em{display:inline-flex;align-items:center;min-height:32px;margin-top:6px;font-style:normal;font-weight:700;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.uitleg-lijst{margin-top:6px}
+.meerlezen a span{margin-left:6px}
+/* 17 dec: volg Lichter */
+.volgblok{border-top:1px solid #3a5a60;margin-top:14px;padding-top:14px}.volgkop{font:400 1.5rem/1.1 var(--k);color:#fff}.volgblok>p{margin-top:4px}
+.volgblok .sociaal{border-top:0;padding-top:4px}
+.volgklein{padding-bottom:10px}.volgklein .sociaal{display:flex;flex-wrap:wrap;gap:8px 22px;border:0;padding:6px 0 0;margin:0;list-style:none}
+.volgklein .sociaal a{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:700;color:var(--inkt)}
+/* 17 dec: pagina's over een plan: vier blokken om te scannen */
+.groot figcaption{font-size:.875rem;padding:6px var(--x) 0;color:#4a5f62}
+.product .blokken{display:grid;gap:14px;margin-top:8px}
+.product .blok{background:#fff;border:1px solid var(--lijn);border-radius:10px;padding:16px 16px 10px;margin-top:14px}
+.product .blokken .blok{margin-top:0}
+.product .blok h2{display:flex;align-items:center;gap:10px;margin-top:0;font-size:1.5rem;line-height:1.15}
+.product .blok .ico{flex:none;color:var(--teal)}
+.product .blok ul,.product .blok ol{margin-top:6px}
+.product .blok li{margin-top:6px}
+.product .min{border-color:#d9a441;background:#fffaf0}
+.product .let{background:#fffaf0;border-left:4px solid #d9a441;padding:8px 12px}
+.product details.meer{border-top:1px solid var(--lijn);margin-top:14px;padding-top:4px}
+.product details.meer summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+@media(min-width:900px){.product .blokken{grid-template-columns:1fr 1fr}}
+.leeskaart em span,.voorop em span{display:inline;margin:0 0 0 6px}
+.videoknop a{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:700;color:var(--inkt)}
