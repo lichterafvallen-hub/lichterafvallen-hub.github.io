@@ -30,9 +30,10 @@ const WEEK = {
 
 /* ---------- wat past bij elkaar: onder een recept staat dit artikel, onder een artikel staat dit recept. Altijd dezelfde manier ---------- */
 const MET = {
-  eisalade: 'gezond-ontbijt-afvallen', pasta: 'koken-met-een-weekmenu', zalmgewoon: 'gewoon-afvallen', chili: 'koken-met-een-weekmenu', roerbak: 'avond-snaaien-stoppen', ovenschotel: 'gewoon-afvallen', soep: 'pompoen-restjes', wrap: 'avond-snaaien-stoppen', ovenpompoen: 'romige-pompoensoep',
+  eisalade: 'gezond-ontbijt-afvallen', pasta: 'koken-met-een-weekmenu', zalmgewoon: 'gewoon-afvallen', chili: 'gezond-avondeten-voor-2', roerbak: 'gezonde-maaltijd-15-minuten', ovenschotel: 'snel-vegetarisch-avondeten', soep: 'pompoen-restjes', wrap: 'avond-snaaien-stoppen', ovenpompoen: 'romige-pompoensoep',
   zalm: 'wat-is-keto', kipsalade: 'keto-wat-mag-je-eten', omelet: 'keto-ontbijt', biefstuk: 'keto-hoeveel-koolhydraten', kabeljauw: 'wat-is-keto',
   'gewoon-afvallen': 'chili', 'gezond-ontbijt-afvallen': 'eisalade', 'avond-snaaien-stoppen': 'roerbak', 'koken-met-een-weekmenu': 'pasta', 'romige-pompoensoep': 'ovenpompoen', 'pompoen-restjes': 'soep', 'stamppot-afvallen-calorieen': 'ovenschotel', 'borrelhapjes-calorieen': 'wrap', 'gourmetten-calorieen': 'eisalade', 'oliebollen-calorieen': 'soep',
+  'gezond-avondeten-voor-2': 'ovenschotel', 'gezonde-maaltijd-15-minuten': 'wrap', 'gezond-avondeten-1-persoon': 'roerbak', 'avondeten-weinig-calorieen': 'zalmgewoon', 'snel-vegetarisch-avondeten': 'eisalade', 'gezonde-boodschappenlijst': 'chili', 'lichte-kerstrecepten': 'soep', 'afvallen-na-de-feestdagen': 'eisalade',
   'keto-ontbijt': 'omelet', 'wat-is-keto': 'zalm', 'keto-wat-mag-je-eten': 'kipsalade', 'keto-hoeveel-koolhydraten': 'biefstuk', 'keto-brood': 'omelet', 'keto-griep': 'zalm',
   opstaan: 'bewegen-en-afvallen', muur: 'bewegen-en-afvallen', been: 'yoga-thuis-beginners', keuken: 'bewegen-en-afvallen', wandelen: 'stappen-per-dag-afvallen', yoga: 'yoga-thuis-beginners',
   'bewegen-en-afvallen': 'opstaan', 'stappen-per-dag-afvallen': 'wandelen', '8000-stappen-hoeveel-km': 'wandelen', 'yoga-thuis-beginners': 'yoga', 'yoga-om-af-te-vallen': 'yoga'
@@ -100,13 +101,13 @@ const INHOUD = {
       'Leg de zalm erbij en wacht nog een kwartier, tot de vis makkelijk uit elkaar valt.',
       'Stamp de aardappels fijn met een scheutje van het kookwater. Leg er dunne ringen rode ui op.'],
     tip: 'Geen vis? Neem 2 gebakken eieren per persoon. Vers gekocht? Eet hem binnen een dag, of neem vis uit de vriezer.'},
-  chili: {soort: 'recept', label: ['gewoon'], naam: 'Chili met kip, kidneybonen en rijst', kort: 'chili met rijst', tijd: 30,
-    foto: 'chili', alt: 'Een bord met kidneybonen en stukjes kip in tomatensaus, met rijst', pos: '50% 70%',
-    nodig: [[75, 'gram kipfilet', 'gram kipfilet', 'kip'], [0.5, 'blik kidneybonen', 'blikken kidneybonen', 'bonen'], [1, 'paprika', "paprika's", 'paprika'], [0.5, 'blik tomaten in stukjes', 'blikken tomaten in stukjes', 'tomaten'], [60, 'gram zilvervliesrijst', 'gram zilvervliesrijst', 'rijst'], [1, 'theelepel olijfolie', 'theelepels olijfolie', 'olijfolie'], [null, 'Wat chilipoeder', '', 'chilipoeder']],
+  chili: {soort: 'recept', label: ['gewoon'], naam: 'Chili met bruine bonen en rijst', kort: 'chili met bonen', tijd: 25,
+    foto: 'chili', alt: 'Een bord met bonen en stukjes kip in tomatensaus, met rijst', pos: '50% 70%',
+    nodig: [[1, 'paprika', "paprika's", 'paprika'], [0.5, 'blik bruine bonen (400 gram)', 'blikken bruine bonen (400 gram)', 'bonen'], [0.5, 'blik tomatenblokjes', 'blikken tomatenblokjes', 'tomaten'], [60, 'gram zilvervliesrijst', 'gram zilvervliesrijst', 'rijst'], [0.5, 'theelepel olijfolie', 'theelepels olijfolie', 'olijfolie'], [null, 'Wat chilipoeder', '', 'chilipoeder']],
     maak: ['Kook de rijst zo lang als op het pak staat.',
-      'Snijd de kip en de paprika in kleine stukjes. Bak ze 6 tot 8 minuten in de olijfolie met het chilipoeder.',
-      'Doe de tomaten en de bonen erbij en laat het een kwartier pruttelen, tot de kip vanbinnen niet meer roze is.'],
-    tip: 'Geen vlees? Laat de kip weg en neem een heel blik bonen per persoon.'},
+      'Snijd de paprika in kleine stukjes. Bak ze 5 minuten in de olijfolie met het chilipoeder.',
+      'Laat de bonen uitlekken. Doe ze met de tomatenblokjes in de pan en laat het 10 minuten zacht pruttelen. Proef, en doe er peper bij.'],
+    tip: 'Zonder vlees. Ongeveer € 1,76 per persoon met huismerk van AH of Jumbo (december 2026). Lekker met kip, zoals op de foto: bak 75 gram kipfilet per persoon mee met de paprika, tot hij vanbinnen niet meer roze is.'},
   roerbak: {soort: 'recept', label: ['gewoon'], naam: 'Roerbakgroente met ei en noedels', kort: 'noedels met ei', tijd: 15,
     foto: 'roerbak', alt: 'Noedels met reepjes ei, paprika en courgette', pos: '50% 60%',
     nodig: [[200, 'gram roerbakgroente', 'gram roerbakgroente', 'roerbakgroente'], [2, 'ei', 'eieren', 'eieren'], [60, 'gram volkoren noedels', 'gram volkoren noedels', 'noedels'], [1, 'eetlepel olijfolie', 'eetlepels olijfolie', 'olijfolie']],
@@ -166,11 +167,11 @@ const INHOUD = {
     doe: 'Ga op een kleed staan. Strek je armen omhoog, buig rustig opzij en adem uit. Doe het vijf keer links en vijf keer rechts.', licht: 'Doe hetzelfde op een stoel. Je hoeft niet bij je tenen te kunnen.', lees: 'yoga-thuis-beginners'},
 
 /* ---------- artikelen. De tekst staat in v10-artikelen/, met dezelfde naam ---------- */
-  'keto-ontbijt': {soort: 'artikel', label: ['keto'], naam: '7 keto-ontbijtjes zonder brood', zin: 'Zes van de zeven zijn klaar in tien minuten.', foto: 'roerei', alt: 'Gebakken ei met spinazie op een wit bord'},
+  'keto-ontbijt': {soort: 'artikel', label: ['keto'], naam: '7 keto-ontbijtjes zonder brood', zin: 'Zes van de zeven zijn klaar in tien minuten.', oms: 'Zeven keto-ontbijtjes zonder brood, zoals roerei met spinazie en Griekse yoghurt met frambozen. Zes van de zeven zijn klaar in tien minuten.', foto: 'roerei', alt: 'Gebakken ei met spinazie op een wit bord'},
   'wat-is-keto': {soort: 'artikel', label: ['keto'], naam: 'Wat is keto?', zin: 'Zo heet eten met heel weinig brood, pasta en suiker.', foto: 'keto-erbij', url: 'uitleg/keto.html'},
-  'keto-wat-mag-je-eten': {soort: 'artikel', label: ['keto'], naam: 'Keto: wat mag je wel en niet eten?', zin: 'Een duidelijke lijst, met de koolhydraten erbij.', foto: 'keto-mag', alt: 'Zalm, avocado, witte kaas en spinazie', pos: '50% 60%', zonder: ['Wil je weten hoeveel je op een dag kunt eten?', 'Bekijk hoeveel koolhydraten per dag', 'keto-hoeveel-koolhydraten.html']},
+  'keto-wat-mag-je-eten': {soort: 'artikel', label: ['keto'], naam: 'Keto: wat mag je wel en niet eten?', zin: 'Een duidelijke lijst, met de koolhydraten erbij.', oms: 'Keto: wat mag je wel en niet eten? Wat je wel eet, waar je een beetje van neemt en wat je laat staan, met een voorbeelddag erbij.', foto: 'keto-mag', alt: 'Zalm, avocado, witte kaas en spinazie', pos: '50% 60%', zonder: ['Wil je weten hoeveel je op een dag kunt eten?', 'Bekijk hoeveel koolhydraten per dag', 'keto-hoeveel-koolhydraten.html']},
   /* wacht: true = NIET PUBLICEREN. Wel in het voorbeeld, niet bij --live. Haal het weg als het brood één keer is gebakken en gelukt */
-  'keto-hoeveel-koolhydraten': {soort: 'artikel', label: ['keto'], naam: 'Hoeveel koolhydraten per dag bij keto?', zin: 'Wat 20 tot 50 gram is op je bord.', foto: 'broccoli-weegschaal', alt: 'Broccoli op een groene keukenweegschaal', pos: '50% 45%', zonder: ['Genoeg gerekend. Wat eet je vanavond?', 'Kies een keto-recept', '../keto.html']},
+  'keto-hoeveel-koolhydraten': {soort: 'artikel', label: ['keto'], naam: 'Hoeveel koolhydraten per dag bij keto?', zin: 'Wat 20 tot 50 gram is op je bord.', oms: 'Hoeveel koolhydraten per dag bij keto? Wat 20 tot 50 gram is op je bord, hoe je het etiket leest en waarom minder streng ook kan.', foto: 'broccoli-weegschaal', alt: 'Broccoli op een groene keukenweegschaal', pos: '50% 45%', zonder: ['Genoeg gerekend. Wat eet je vanavond?', 'Kies een keto-recept', '../keto.html']},
   'gewoon-afvallen': {soort: 'artikel', label: ['gewoon'], naam: 'Gewoon afvallen: zo werkt het', zin: 'Niets verbieden, wel slim kiezen.', foto: 'samen'},
   'gezond-ontbijt-afvallen': {soort: 'artikel', label: ['gewoon'], naam: 'Gezond ontbijt om af te vallen', zin: '7 snelle ideeën die lang vullen.', foto: 'eisalade'},
   'avond-snaaien-stoppen': {soort: 'artikel', label: ['gewoon'], naam: '’s Avonds snaaien stoppen', zin: '7 trucjes voor op de bank.', foto: 'vraag'},
@@ -187,9 +188,50 @@ const INHOUD = {
   'yoga-thuis-beginners': {soort: 'artikel', label: ['bewegen'], naam: 'Yoga voor beginners thuis', zin: '5 houdingen en een schema.', foto: 'mat'},
   'yoga-om-af-te-vallen': {soort: 'artikel', label: ['bewegen'], naam: 'Yoga om af te vallen: helpt het echt?', zin: 'Met een routine van 20 minuten.', foto: 'rekken'},
 
+/* ---------- nieuwe artikelen van 17 dec 2026 (zoekwoorden uit Google-suggesties, zie lichter/SEO-17dec.md). Tekst in v10-artikelen/gewoon/.
+   oms = de omschrijving voor Google, als zin te kort is ---------- */
+  'gezond-avondeten-voor-2': {soort: 'artikel', label: ['gewoon'], naam: 'Gezond avondeten voor 2 personen', zin: 'Makkelijk, zonder restjes die weg moeten.', oms: 'Gezond avondeten voor 2 personen: 6 makkelijke gerechten, hoe je boodschappen doet voor twee en wat je met een halve courgette doet.', foto: 'chili', alt: 'Een bord met kidneybonen en stukjes kip in tomatensaus, met rijst', pos: '50% 70%'},
+  'gezonde-maaltijd-15-minuten': {soort: 'artikel', label: ['gewoon'], naam: 'Snelle gezonde maaltijd in 15 minuten', zin: 'Vier gerechten en de trucjes om echt snel te zijn.', oms: 'Een snelle gezonde maaltijd in 15 minuten: vier gerechten die echt zo snel klaar zijn, en vijf trucjes waardoor koken korter duurt.', foto: 'roerbak', alt: 'Noedels met reepjes ei, paprika en courgette', pos: '50% 60%'},
+  'gezond-avondeten-1-persoon': {soort: 'artikel', label: ['gewoon'], naam: 'Gezond avondeten voor 1 persoon', zin: 'Voor jezelf koken, zonder dat het een gedoe wordt.', oms: 'Gezond avondeten voor 1 persoon: wat je in huis haalt, welke gerechten goed werken voor één en hoe je slim kookt voor twee avonden.', foto: 'wrap', alt: 'Een wrap met kip, sla, tomaat en avocado', pos: '50% 60%'},
+  'avondeten-weinig-calorieen': {soort: 'artikel', label: ['gewoon'], naam: 'Gezond avondeten met weinig calorieën', zin: 'Onze gerechten op een rij, met de kcal erbij.', oms: 'Gezond avondeten met weinig calorieën: onze gerechten met de kcal per persoon erbij, en waarom een bord dat vult belangrijker is dan het laagste getal.', foto: 'pompoenkip', alt: 'Een bord met partjes oranje pompoen, stukjes kip en groene paprika', pos: '50% 50%'},
+  'snel-vegetarisch-avondeten': {soort: 'artikel', label: ['gewoon'], naam: 'Snel vegetarisch avondeten', zin: 'Vier gerechten zonder vlees die wel vullen.', oms: 'Snel vegetarisch avondeten: vier gerechten zonder vlees of vis die goed vullen, met ei, kikkererwten of bonen als vervanger.', foto: 'ovenschotel', alt: 'Een kom met kikkererwten, boekweit, blokjes feta, geroosterde courgette en paprika', pos: '60% 40%'},
+  'gezonde-boodschappenlijst': {soort: 'artikel', label: ['gewoon'], naam: 'Gezonde boodschappenlijst om af te vallen', zin: 'Wat in je kar gaat, en wat je beter laat liggen.', oms: 'Een gezonde boodschappenlijst om af te vallen, per afdeling van de supermarkt. Met wat je beter laat liggen en hoe je het etiket snel leest.', foto: 'pasta', alt: 'Een bord pasta met kip, tomaatjes en basilicum', pos: '50% 60%'},
+  'lichte-kerstrecepten': {soort: 'artikel', label: ['gewoon'], naam: 'Lichte kerstrecepten: een kerstmenu dat niet zwaar valt', zin: 'Voorgerecht, hoofdgerecht en toetje.', oms: 'Lichte kerstrecepten voor een kerstdiner dat feestelijk is en niet zwaar valt: voorgerecht, hoofdgerecht en toetje, met de kcal erbij.', foto: 'zalmgewoon', alt: 'Een bord met zalm, broccoli, aardappelpuree en rode ui', pos: '50% 70%'},
+  'afvallen-na-de-feestdagen': {soort: 'artikel', label: ['gewoon'], naam: 'Afvallen na de feestdagen, zonder dieet', zin: 'Wat je in januari wel en niet hoeft te doen.', oms: 'Afvallen na de feestdagen zonder dieet: wat die kilo\'s na kerst echt zijn, en een rustig plan voor januari dat je volhoudt.', foto: 'soep', alt: 'Een kom gele pompoensoep op een houten tafel', pos: '60% 60%'},
+
 /* ---------- video's. Nog geen enkele. Zo ziet er een uit:
   'kip-in-tien-minuten': {soort: 'video', label: ['keto'], naam: 'Kip in tien minuten', foto: 'kipbord', link: 'https://www.youtube.com/watch?v=...', tijd: 1}, ---------- */
 };
+
+/* ---------- kcal per persoon bij een gewone portie (soep: per kom). Zelf opgeteld met gemiddelde waarden uit NEVO-online (RIVM) en etiketten, afgerond op 10.
+   Een schatting: elk merk en elke maat groente is anders. Verander je een recept, reken dit dan opnieuw. ---------- */
+const KCAL = {zalm: 350, kipsalade: 270, omelet: 410, biefstuk: 320, kabeljauw: 260, eisalade: 400, pasta: 480, zalmgewoon: 520, chili: 440, roerbak: 510, ovenschotel: 610, soep: 160, wrap: 450, ovenpompoen: 340};
+for (const [id, k] of Object.entries(KCAL)) if (INHOUD[id]) INHOUD[id].kcal = k;
+
+/* ---------- extra's op de site die niet in de video staan (17 dec): de truc en wat je morgen met het restje doet.
+   Alleen bekende, echte keukentechnieken. restje: [tekst, recept waar het naar linkt (zelfde manier) of null] ---------- */
+const EXTRA = {
+  chili: {truc: 'Prak met de achterkant van een lepel een soeplepel bonen tegen de rand van de pan en roer ze erdoor. Binnen 2 minuten wordt de chili dik en romig, zonder room.',
+    restje: ['Chili over? Schep hem morgen warm in een volkoren wrap, met sla en tomaat.', 'wrap']},
+  roerbak: {truc: 'Spoel de gekookte noedels kort af met koud water en laat ze goed uitlekken voor ze de pan in gaan. Dan plakken ze niet aan elkaar.',
+    restje: ['Groente en noedels over? Ze zijn morgen koud ook lekker als lunch, met een scheutje sojasaus.', null]},
+  omelet: {truc: 'Bak de omelet op laag vuur en leg een deksel op de pan. Dan stolt de bovenkant, zonder dat de onderkant aanbrandt.',
+    restje: ['Een stuk omelet over? Snijd het morgen in reepjes door de sla, bij de kip met paprika.', 'kipsalade']},
+  ovenschotel: {truc: 'Dep de kikkererwten droog met keukenpapier voor ze de oven in gaan. Dan worden ze knapperig in plaats van zacht.',
+    restje: ['Over? Koud is het morgen een lunchsalade: schep er een hand sla en een kneepje citroen door.', null]},
+  soep: {truc: 'Bak de kerrie 30 seconden mee met de ui, voor de bouillon erbij gaat. Dan komt de smaak beter vrij.',
+    restje: ['Soep over? Vries hem in porties in, tot 3 maanden. En nog pompoen over? Maak er morgen pompoen met kip uit de oven van.', 'ovenpompoen']},
+  eisalade: {truc: 'Leg de eieren na het koken meteen in koud water. Dan pel je ze makkelijker en krijgt de dooier geen grijze rand.',
+    restje: ['Kook meteen een paar eieren extra. In de schaal blijven ze in de koelkast een paar dagen goed: handig in de roerbakpan.', 'roerbak']},
+  kabeljauw: {truc: 'Dep de vis droog met keukenpapier voor hij in de pan gaat. Dan bakt hij mooier en valt hij minder snel uit elkaar.',
+    restje: ['Groente over? Bak er morgen 2 eieren over, dan heb je een omelet.', 'omelet']},
+  zalm: {truc: 'Leg de zalm met het vel naar beneden. Het vel beschermt de vis, zodat hij sappig blijft.',
+    restje: ['Koude zalm is morgen lekker door de sla, zoals bij de kip met paprika, maar dan met zalm.', 'kipsalade']},
+  kipsalade: {truc: 'Snijd de kipfilet in dunne plakken voor je hem bakt. Dan is hij snel gaar en blijft hij sappig.',
+    restje: ['Bak meteen een extra kipfilet. In plakjes is hij morgen een snelle lunch.', null]},
+  biefstuk: {truc: 'Laat de biefstuk na het bakken 3 minuten rusten op een bord. Dan loopt het sap er niet uit als je snijdt.',
+    restje: ['Bloemkool over? Warm hem morgen op naast een omelet met spinazie.', 'omelet']}};
+for (const [id, e] of Object.entries(EXTRA)) if (INHOUD[id]) Object.assign(INHOUD[id], e);
 
 /* ---------- plannen die je kunt kopen: welk plan hoort bij welke manier ---------- */
 const PLAN = {mkm: 'keto', ketobrons: 'keto', recepten: 'gewoon', wmdk: 'gewoon', gespierd: 'bewegen', yoga: 'bewegen', yogastart: 'bewegen', qigong: 'bewegen'};

@@ -24,7 +24,7 @@ const beeld = (x, p, extra = '') => `<img src="${p}foto/${x.foto}-900.webp" alt=
 
 /* ---------- tekeningen in linosnede (bron en regels: tekening/STIJL.md) ----------
    Elke handeling heeft één tekening, en die komt in een recept maar één keer voor. */
-const teken = (naam, p = '', alt = '') => `<img class="lino" src="${p}tekening/${naam}.svg" width="600" height="600" alt="${alt}" decoding="async">`;
+const teken = (naam, p = '', alt = '') => `<img class="lino" src="${p}tekening/${naam}.svg" width="600" height="600" alt="${alt}" loading="lazy" decoding="async">`;
 const DOEN = [['oven', /in de oven|\boven op\b/i], ['mes', /snijd|schaaf/i], ['kookpan', /kook|pruttel/i], ['pan', /\bbak\b/i]];
 const stappen = (maak, p) => { const op = new Set(); return maak.map(m => { const w = DOEN.map(([n, r]) => [n, m.search(r)]).filter(([n, i]) => i > -1 && !op.has(n)).sort((a, b) => a[1] - b[1])[0]; if (w) op.add(w[0]); const t = w && (w[0] !== 'pan' ? w[0] : /\bei(eren)?\b/.test(m) ? 'pan' : 'bakken'); return `<li${w ? ' class="met"' : ''}>${w ? teken(t, p) : ''}${m}</li>`; }).join(''); };
 
@@ -32,7 +32,7 @@ const stappen = (maak, p) => { const op = new Set(); return maak.map(m => { cons
 const eters = n => `<p class="eters" role="group" aria-label="Voor hoeveel mensen kook je?"><button type="button" data-p="-1" aria-label="Een persoon minder">−</button><b aria-live="polite">${mensen(n)}</b><button type="button" data-p="1" aria-label="Een persoon meer">+</button></p>`;
 const portie = (p, uitleg = true) => `<div class="portie" role="group" aria-label="Portie"><b>Portie</b>${PORTIES.map(([t], i) => `<button type="button" data-portie="${i}" aria-pressed="${i === 1}">${t}</button>`).join('')}${uitleg ? `<p class="meer" hidden>Ben je groter of beweeg je veel? Dan heb je meer nodig. Ben je kleiner? Dan minder. <a href="${p}tools/caloriebehoefte.html">Reken uit wat bij jou past</a></p>` : ''}</div>`;
 /* kies = false: zonder portiekeuze en zonder rekenhulp, voor de rustige pagina lekker-eten */
-const recept = (id, n, p = '', kies = true) => { const g = INHOUD[id]; return `<div class="koken" id="doen"${g.vast ? '' : ` data-g="${id}"`}><p class="duur">${g.tijd} minuten</p>${g.vast ? `<p class="duur">${g.vast}</p>` : eters(n)}
+const recept = (id, n, p = '', kies = true) => { const g = INHOUD[id]; return `<div class="koken" id="doen"${g.vast ? '' : ` data-g="${id}"`}><p class="duur">${g.tijd} minuten</p>${g.vast ? `<p class="duur">${g.vast}</p>` : eters(n)}${g.kcal ? `<p class="kcal">Ongeveer ${g.kcal} kcal per ${g.vast ? "kom" : "persoon"} (gewone portie, geschat)</p>` : ""}
 <ul class="nodig">${g.nodig.map(x => `<li><label><input type="checkbox"><span data-q>${regel(x, g.vast ? 1 : n)}</span></label></li>`).join('')}</ul>${!kies ? '' : g.vast ? '<p class="tip">Kleine portie: 1 kom. Grote portie: 2 kommen.</p>' : portie(p)}
 <ol class="maak">${stappen(g.maak, p)}</ol><p class="tip">${g.tip}</p></div>`; };
 /* ---------- oefening ---------- */
