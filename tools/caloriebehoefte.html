@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caloriebehoefte berekenen: hoeveel kcal per dag om rustig af te vallen of te vermageren? | Lichter</title>
+<meta name="description" content="Bereken in 1 minuut hoeveel kcal je lichaam per dag gebruikt en wat een rustig getal is om af te vallen of te vermageren. Met een voorbeelddag, eiwit per dag en een eerlijke ondergrens. Gratis, zonder e-mail.">
+<link rel="canonical" href="https://lichterafvallen-hub.github.io/tools/caloriebehoefte.html">
+<meta property="og:title" content="Caloriebehoefte berekenen: rustig afvallen of vermageren">
+<meta property="og:description" content="Hoeveel kcal gebruikt je lichaam per dag? Je ziet het meteen, met een rustig getal om te minderen en een voorbeelddag in 3 maaltijden.">
+<meta property="og:type" content="website">
+
+<meta name="theme-color" content="#12353b">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/youngserif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/drie.css?v=mxwgzjj0">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="400e3aaf-27d7-4629-b9e2-d2922d3f3433" data-domains="lichterafvallen-hub.github.io"></script>
+
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="top"><a class="logo" href="../index.html">lichter</a><details class="menu"><summary>Menu</summary><nav aria-label="Menu"><ul>
+<li><a class="k-keto" href="../keto.html"><span><b>Keto</b><small>gratis test, recepten, plannen</small></span></a></li>
+<li><a class="k-gewoon" href="../gewoon-afvallen.html"><span><b>Gewoon eten</b><small>gratis test, recepten, plannen</small></span></a></li>
+<li><a class="k-bewegen" href="../bewegen.html"><span><b>Bewegen</b><small>vragen, oefeningen, lessen</small></span></a></li>
+<li><a href="../gratis-startgids.html">Gratis startgids</a></li><li><a href="../kiezen.html">Weet je het niet?</a></li><li><a href="../plannen.html">Gratis tests en plannen</a></li><li><a href="../uitleg/index.html">Alles om te lezen</a></li><li><a href="../recepten.html">Alle recepten</a></li><li><a href="../over-ons.html">Over Lichter</a></li><li><a href="../contact.html">Contact</a></li></ul></nav></details></header>
+<nav class="baan" aria-label="De drie manieren"><a class="tab k-keto" data-weg="keto" href="../keto.html"><b>Keto</b></a><a class="tab k-gewoon" data-weg="gewoon" href="../gewoon-afvallen.html" aria-current="true"><b>Gewoon eten</b></a><a class="tab k-bewegen" data-weg="bewegen" href="../bewegen.html"><b>Bewegen</b></a></nav>
+<main id="inhoud">
+<section class="deel eerst"><h1>Hoeveel kcal gebruikt jouw lichaam per dag?</h1><p class="belofte">Een kcal zegt hoeveel energie er in eten zit. Vul een paar dingen in, dan zie je ongeveer hoeveel jouw lichaam op een dag gebruikt. Zonder e-mail.</p></section>
+<div class="hulpmiddel">
+<noscript><p class="let">Voor het rekenen is JavaScript nodig. Onderaan staat de som, dan kun je hem zelf maken.</p></noscript>
+<div id="uit" tabindex="-1" hidden></div>
+<form id="reken" novalidate autocomplete="off">
+<fieldset><legend>Geldt er iets van deze lijst voor jou?</legend><p>Je mag er meer aantikken.</p><label class="kan"><input type="checkbox" name="zorg" value="zwanger"><span>Ik ben zwanger of geef borstvoeding</span></label><label class="kan"><input type="checkbox" name="zorg" value="eet"><span>Ik heb een eetstoornis, of had die vroeger</span></label><label class="kan"><input type="checkbox" name="zorg" value="diabetes"><span>Ik heb diabetes</span></label><label class="kan"><input type="checkbox" name="zorg" value="medicijnen"><span>Ik gebruik medicijnen</span></label><label class="kan"><input type="checkbox" name="zorg" value="nierlever"><span>Ik heb een nier- of leverziekte</span></label><label class="kan"><input type="checkbox" name="zorg" value="geen"><span>Nee, niets van deze lijst</span></label></fieldset>
+<fieldset><legend>Hoe oud ben je?</legend><div class="maten"><label>Leeftijd<span><input name="leeftijd" inputmode="numeric" maxlength="3"> jaar</span></label></div></fieldset>
+<fieldset><legend>Ben je een vrouw of een man?</legend><p>De som is voor allebei een beetje anders.</p><label class="kan"><input type="radio" name="geslacht" value="v"><span>Vrouw</span></label><label class="kan"><input type="radio" name="geslacht" value="m"><span>Man</span></label></fieldset>
+<fieldset><legend>Hoe lang ben je, en wat weeg je?</legend><div class="maten"><label>Lengte<span><input name="cm" inputmode="numeric" maxlength="3"> cm</span></label><label>Gewicht<span><input name="kg" inputmode="decimal" maxlength="5"> kilo</span></label></div></fieldset>
+<fieldset><legend>Hoeveel beweeg je in een gewone week?</legend><label class="kan"><input type="radio" name="actief" value="1.2"><span>Weinig<small>Zittend werk, bijna niet wandelen of sporten</small></span></label><label class="kan"><input type="radio" name="actief" value="1.375"><span>Een beetje<small>Zittend werk, wel elke dag een stuk wandelen, of 1 tot 2 keer sporten</small></span></label><label class="kan"><input type="radio" name="actief" value="1.55"><span>Gemiddeld<small>Veel op de been, of 3 tot 4 keer per week sporten</small></span></label><label class="kan"><input type="radio" name="actief" value="1.725"><span>Veel<small>Lichamelijk werk, of bijna elke dag stevig sporten</small></span></label><label class="kan"><input type="radio" name="actief" value="1.9"><span>Heel veel<small>Zwaar lichamelijk werk en ook nog veel sporten</small></span></label></fieldset>
+<p class="fout" role="alert" hidden></p>
+</form>
+<section class="uitleg"><h2>Vragen</h2>
+<details><summary>Is 1.200 of 1.700 kcal te weinig of te veel?</summary><p>Dat hangt af van je lichaam en hoeveel je beweegt. Daarom rekent deze hulp het voor jou uit. Kom je uit op 1.700 en lukt het niet? Kijk dan eerst of je alles meetelt, ook sausjes, drinken en olie, voor je lager gaat. Ga niet onder ongeveer 1.200 kcal (vrouw) of 1.500 kcal (man) zonder huisarts of diëtist.</p></details>
+<details><summary>Kan ik te weinig eten en daardoor niet afvallen?</summary><p>Heel weinig eten houdt het niet tegen, maar het is lastig vol te houden. Je krijgt meer honger, je verliest makkelijker spieren en de kans op een eetbui wordt groter. Een klein verschil houd je langer vol.</p></details>
+<details><summary>Klopt mijn smartwatch met wat ik verbruik?</summary><p>Horloges schatten het verbruik bij sporten vaak te hoog in. Tel die extra kcal liever niet helemaal mee. Kies hierboven wat bij een gewone week past.</p></details>
+<h2>Zo rekenen we</h2>
+<p>Eerst wat je lichaam in rust gebruikt, met de formule van Mifflin-St Jeor. Vrouw: 10 × gewicht (kilo) + 6,25 × lengte (cm) − 5 × leeftijd − 161. Man: hetzelfde, maar + 5 in plaats van − 161. Dat getal keer hoeveel je beweegt: 1,2 (weinig), 1,375 (een beetje), 1,55 (gemiddeld), 1,725 (veel) of 1,9 (heel veel). Rustig minderen is dat getal min 300 tot 500 kcal. De voorbeelddag is 25% ontbijt, 35% lunch en 40% avondeten, afgerond op 50 kcal.</p>
+<p>Heb je een gezond gewicht of een laag gewicht voor je lengte? Dan laten we geen getal zien om te minderen. Vanaf 70 jaar rekenen we met andere grenzen voor een gezond gewicht.</p>
+<p>Het blijft een schatting: bij de meeste mensen zit het echte verbruik er tot zo'n 10% naast. Wat je invult, blijft op dit scherm. We bewaren het nergens.</p>
+<p><small>Bronnen: Mifflin MD, St Jeor ST e.a., "A new predictive equation for resting energy expenditure in healthy individuals", American Journal of Clinical Nutrition, 1990. Gezondheidsraad, Voedingsnormen voor energie (2022) en eiwit (2021): 0,83 gram eiwit per kilo voor gezonde volwassenen. ESPEN-expertgroep (Deutz e.a., Clinical Nutrition, 2014): 1,0 tot 1,2 gram per kilo om spieren te behouden; wij rekenen met 1,2. <a href="https://www.voedingscentrum.nl/nl/afvallen/afvallen-met-gezonde-voeding.aspx" target="_blank" rel="noopener">Voedingscentrum</a>: ongeveer een halve kilo per week. De ondergrens van ongeveer 1.200 kcal (vrouw) en 1.500 kcal (man) is een veelgebruikte grens om zonder begeleiding niet onder te gaan.</small></p></section>
+</div>
+</main>
+<footer class="voet"><p>Lichter is voor volwassenen en geeft geen medisch advies. Zwanger, of een eetstoornis (gehad)? Kies dan <a href="../lekker-eten.html">gewoon lekker eten</a>. Ziek of medicijnen? Vraag het eerst aan je huisarts.</p><ul><li><a href="../over-ons.html">Over Lichter</a></li><li><a href="../uitleg/index.html">Alles om te lezen</a></li><li><a href="../gratis-startgids.html">Gratis startgids</a></li><li><a href="../plannen.html">Plannen (reclame)</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../privacy.html#cookies">Cookies</a></li><li><a href="../privacy.html#disclaimer">Disclaimer</a></li><li><a href="../fotos.html">Foto's</a></li></ul><div class="volgblok"><p class="volgkop">Volg Lichter</p><p>Nieuwe recepten in korte video's.</p><ul class="sociaal" aria-label="Volg Lichter"><li><a href="https://www.youtube.com/@lichter.afvallen" target="_blank" rel="noopener" data-umami-event="volg-youtube" data-umami-event-waar="voet"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>YouTube</a></li><li><a href="https://www.instagram.com/lichter.afvallen/" target="_blank" rel="noopener" data-umami-event="volg-instagram" data-umami-event-waar="voet"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Instagram</a></li><li><a href="https://nl.pinterest.com/lichterafvallen/" target="_blank" rel="noopener" data-umami-event="volg-pinterest" data-umami-event-waar="voet"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M8.6 12.6c-1.5-3.2.5-6 3.6-6 2.8 0 4.3 1.9 4 4.3-.3 2.5-1.8 4-3.5 3.8-1.1-.1-1.7-.8-1.7-1.6M12 9.8l-2 8.6" stroke-linecap="round"/></svg>Pinterest</a></li><li><a href="https://www.tiktok.com/@lichter.afvallen" target="_blank" rel="noopener" data-umami-event="volg-tiktok" data-umami-event-waar="voet"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.5 3v12.2a3.8 3.8 0 1 1-3.8-3.8" stroke-linecap="round"/><path d="M13.5 3c.3 2.9 2.2 4.8 5 5" stroke-linecap="round"/></svg>TikTok</a></li><li><a href="https://whatsapp.com/channel/0029VbDUDFHLikg1AT0UfQ1V" target="_blank" rel="noopener" data-umami-event="volg-whatsapp" data-umami-event-waar="voet"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.6 20.4l1.2-4.1a8.6 8.6 0 1 1 3.3 3.1z" stroke-linejoin="round"/><path d="M9.2 8.6c.2 2.9 2.4 5.2 5.4 5.6l.9-1.3-1.8-.8-.7.7c-1-.4-1.8-1.2-2.3-2.3l.7-.7-.8-1.8z" fill="currentColor" stroke="none"/></svg>WhatsApp</a></li></ul></div><p class="copy">© 2026 Lichter</p></footer>
+<div class="door"><a class="knop" id="door" href="#uit">Laat mijn getal zien</a></div>
+<script src="../js/inhoud.js?v=mxwgzjj0"></script>
+<script src="../js/wegen.js?v=mxwgzjj0"></script>
+<script src="../js/drie.js?v=mxwgzjj0"></script>
+<script src="../js/rekenhulp.js?v=mxwgzjj0"></script>
+</body>
+</html>
