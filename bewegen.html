@@ -250,6 +250,119 @@ h1,h2,h3{font-family:var(--k);font-weight:400;line-height:1.05;letter-spacing:-.
 
 :root{--geel:#9bcfe8;--op:#142a2e;--room:#e2f1f8;--streep:#9bcfe8}
 </style>
+<style>
+@font-face{font-family:"Young Serif";src:url(fonts/youngserif-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--teal:#12353b;--inkt:#142a2e;--grijs:#43565a;--geel:#f4bd3e;--room:#fdf2d6;--wit:#fafbf5;--lijn:#d9d3bd;
+ --k:"Young Serif",Georgia,serif;--t:Figtree,system-ui,sans-serif;--x:clamp(20px,5vw,72px);--uit:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 18px/1.5 var(--t);color:var(--inkt);background:var(--wit)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--inkt);outline-offset:3px}
+h1,h2,h3{font-family:var(--k);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+
+.vb{background:var(--inkt);color:var(--wit);text-align:center;font-size:14px;padding:7px 12px}
+.top{background:var(--teal);color:var(--wit);display:flex;align-items:center;gap:24px;padding:14px var(--x)}
+.logo{font-family:var(--k);font-size:clamp(24px,6vw,28px);text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:clamp(12px,3vw,30px);font-weight:600;font-size:clamp(15px,4vw,17px)}
+.top nav a{white-space:nowrap;text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+.top nav a[aria-current]{border-color:var(--geel)}
+
+/* de test is de opening */
+.open{background:var(--geel);display:grid}
+.open figure{aspect-ratio:16/10;overflow:hidden}
+.open figure img{width:100%;height:100%;object-fit:cover}
+.test{padding:clamp(28px,6vw,64px) var(--x) clamp(36px,7vw,72px);display:flex;flex-direction:column;justify-content:center}
+.test h1{font-size:clamp(2.6rem,9vw,4.6rem)}
+.test .onder{font-size:1.15rem;margin-top:12px;max-width:26ch}
+.stap{margin-top:clamp(24px,4vw,36px);border:0;padding:0;min-width:0}
+.stap[hidden]{display:none}
+.stap legend{font-family:var(--k);font-size:clamp(1.5rem,5vw,2rem);line-height:1.15;padding:0;margin-bottom:6px}
+.teller{font-family:var(--t);font-weight:600;font-size:15px;display:block;margin-bottom:10px}
+.lijst{font-size:1.05rem;margin:4px 0 16px;padding-left:1.1em}
+.keus{display:grid;gap:10px;margin-top:14px}
+.keus button{font:600 1.1rem/1.25 var(--t);text-align:left;color:var(--inkt);background:var(--wit);border:2px solid var(--inkt);border-radius:16px;padding:17px 20px;cursor:pointer;transition:transform .15s var(--uit),background .15s}
+.keus button small{display:block;font-weight:400;font-size:.95rem;margin-top:2px;color:var(--grijs)}
+.keus button:hover{background:#fff;transform:translateY(-2px)}
+.keus button:active{transform:translateY(1px)}
+.terug{margin-top:16px;background:none;border:0;font:600 1rem var(--t);color:var(--inkt);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 0;align-self:flex-start}
+.terug[hidden]{display:none}
+
+.uitslag{margin-top:clamp(24px,4vw,36px);background:var(--wit);border-radius:22px;overflow:hidden;display:grid;animation:in .45s var(--uit)}
+.uitslag[hidden]{display:none}.uitslag:focus{outline:none}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.uitslag img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.uitslag div{padding:22px 22px 24px}
+.uitslag p.past{font-weight:600;font-size:15px}
+.uitslag h2{font-size:clamp(1.9rem,6vw,2.5rem);margin-top:4px}
+.uitslag .wat{margin-top:8px}
+.prijs{margin-top:14px;font-size:1.05rem}.prijs b{font-family:var(--k);font-weight:400;font-size:1.9rem;margin-right:6px}
+.prijs span{display:block;color:var(--grijs);font-size:.95rem}
+.knop{display:block;text-align:center;text-decoration:none;font:700 1.1rem var(--t);background:var(--teal);color:var(--wit);border-radius:999px;padding:17px 24px;margin-top:18px;transition:transform .15s var(--uit),background .15s}
+.knop:hover{background:#0b2428;transform:translateY(-2px)}
+.reclame{font-size:.92rem;color:var(--grijs);margin-top:12px}.test .vooraf{color:var(--inkt);margin-top:16px;max-width:38ch}.ad{display:inline-block;font-weight:700;font-size:.8rem;border:1.5px solid currentColor;border-radius:6px;padding:1px 7px;margin-right:4px;vertical-align:1px}.gratis{font-weight:600;margin-top:14px}.plan{position:relative}.label{position:absolute;top:14px;left:14px;background:var(--geel);color:var(--inkt);font-weight:700;font-size:.95rem;border-radius:999px;padding:6px 14px}
+
+.blok{padding:clamp(48px,9vw,96px) var(--x)}
+.blok>h2{font-size:clamp(2rem,6.5vw,3.2rem)}
+.blok>p.in{margin-top:10px;max-width:46ch;color:var(--grijs)}
+
+.plannen{background:var(--room)}
+.twee{display:grid;gap:22px;margin-top:28px}
+.plan{background:var(--wit);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.plan img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.plan div{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+.plan h3{font-size:1.9rem}
+.plan .wat{margin-top:6px}
+.plan .knop{margin-top:auto}
+.plan .prijs{margin-bottom:18px}
+
+.rij{display:grid;grid-auto-flow:column;grid-auto-columns:min(72vw,300px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--x);margin:28px calc(var(--x)*-1) 0;padding:0 var(--x) 12px;scrollbar-width:thin}
+.rij a{scroll-snap-align:start;text-decoration:none}
+.rij img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;transition:transform .3s var(--uit)}
+.rij a:hover img{transform:scale(1.02)}
+.rij b{display:block;font-family:var(--k);font-weight:400;font-size:1.3rem;line-height:1.15;margin-top:12px}
+.rij span{color:var(--grijs);font-size:1rem}
+
+.lezen{background:var(--teal);color:var(--wit)}.plannen{background:var(--room)}
+.lezen ul{list-style:none;padding:0;margin-top:22px;max-width:44rem}
+.lezen li a{display:block;padding:18px 0;border-top:1px solid rgba(250,251,245,.28);text-decoration:none;font-family:var(--k);font-size:clamp(1.3rem,4vw,1.7rem);line-height:1.2}
+.lezen li a small{display:block;font-family:var(--t);font-size:1rem;opacity:.8;margin-top:4px}
+.lezen li a:hover{color:var(--geel)}
+
+.volg{background:var(--geel)}.volg .in{color:var(--inkt)}.volg ul{list-style:none;padding:0;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}.volg li a{display:block;text-decoration:none;font-weight:700;font-size:1.05rem;background:var(--wit);border:2px solid var(--inkt);border-radius:999px;padding:12px 20px}.volg li a:hover{background:#fff}
+.voet{padding:28px var(--x) 40px;font-size:.95rem;color:var(--grijs);max-width:70ch}
+.voet p+p{margin-top:8px}
+
+@media(min-width:860px){
+ .open{grid-template-columns:1.05fr 1fr;min-height:min(86vh,760px)}
+ .open figure{aspect-ratio:auto;height:100%}
+ .uitslag{grid-template-columns:1fr 1.2fr}.uitslag img{height:100%;aspect-ratio:auto}
+ .twee{grid-template-columns:1fr 1fr;max-width:920px}
+ .rij{grid-auto-columns:280px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.volg li a{display:flex;align-items:center;gap:10px}.volg li a svg{flex:none}
+.open,.volg{color:var(--op)}.test .vooraf,.terug,.volg .in{color:var(--op)}.label{color:var(--op)}
+.top nav a[aria-current]{border-color:var(--streep)}
+.rij img.tek{object-fit:contain;background:var(--room);padding:28px}
+.uitslag{color:var(--inkt)}.keus button{color:var(--inkt)}
+@media(min-width:860px){.drie{grid-template-columns:repeat(3,1fr)}}
+
+:root{--geel:#f4bd3e;--op:#142a2e;--room:#fdf2d6;--streep:#f4bd3e}
+/*fix2*/.blok.volg>p.in{color:var(--op)}.volg li a{color:var(--inkt)}
+:root{--geel:#f4bd3e;--op:#142a2e;--room:#fdf2d6;--streep:#f4bd3e}
+
+.lezen li a:hover{color:var(--streep)}
+.top{flex-wrap:wrap;row-gap:2px}
+.meer{display:inline-block;margin-top:22px;font-weight:700;text-underline-offset:4px}
+.wie{font-size:.92rem;color:var(--grijs);margin-top:8px;max-width:60ch}
+.voet{max-width:none;border-top:1px solid var(--lijn)}.voet ul{list-style:none;padding:0;margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 20px}.voet a{display:inline-block;padding:8px 0}
+
+:root{--geel:#9bcfe8;--op:#142a2e;--room:#e2f1f8;--streep:#9bcfe8}
+</style>
 </head>
 <body>
 <header class="top"><a class="logo" href="index.html">lichter</a><nav aria-label="Onderwerpen"><a href="keto.html">Keto</a><a href="gewoon-afvallen.html">Gewoon eten</a><a href="bewegen.html" aria-current="page">Bewegen</a></nav></header>
@@ -287,9 +400,9 @@ h1,h2,h3{font-family:var(--k);font-weight:400;line-height:1.05;letter-spacing:-.
  <h2>Drie oefeningen, gratis</h2>
  <p class="in">Elk 2 minuten. Zonder spullen en zonder e-mail.</p>
  <div class="rij">
-  <a href="oefening/opstaan.html"><img class="tek" src="tekening/opstaan.svg" width="900" height="900" alt="" loading="lazy"><b>Opstaan uit een stoel</b><span>2 minuten</span></a>
-  <a href="oefening/muur.html"><img class="tek" src="tekening/muur.svg" width="900" height="900" alt="" loading="lazy"><b>Duwen tegen de muur</b><span>2 minuten</span></a>
-  <a href="oefening/been.html"><img class="tek" src="tekening/been.svg" width="900" height="900" alt="" loading="lazy"><b>Op één been staan</b><span>2 minuten</span></a>
+  <a href="oefening/opstaan.html"><img class="tek" src="tekening/opstaan.svg" width="900" height="900" alt=""><b>Opstaan uit een stoel</b><span>2 minuten</span></a>
+  <a href="oefening/muur.html"><img class="tek" src="tekening/muur.svg" width="900" height="900" alt=""><b>Duwen tegen de muur</b><span>2 minuten</span></a>
+  <a href="oefening/been.html"><img class="tek" src="tekening/been.svg" width="900" height="900" alt=""><b>Op één been staan</b><span>2 minuten</span></a>
  </div>
 </section>
 
@@ -313,15 +426,15 @@ h1,h2,h3{font-family:var(--k);font-weight:400;line-height:1.05;letter-spacing:-.
  <h2>Wil je een cursus erbij?</h2>
  <p class="in">Dat hoeft niet. Wil je het wel, dan zijn er drie. Je volgt ze thuis, online. Ze kosten geld.</p><p class="reclame"><span class="ad">Reclame</span> Je koopt bij de maker. Koop je via onze link, dan krijgen wij commissie. Jij betaalt niets extra.</p><p class="wie" id="voorwie">Last van je lichaam, of zwanger? Vraag het eerst aan je huisarts.</p>
  <div class="twee drie">
-  <article class="plan"><span class="label">Online</span><img src="foto/rekken-900.webp" width="900" height="1200" alt="Iemand rekt zich uit op een mat" loading="lazy"><div>
+  <article class="plan"><span class="label">Online</span><img src="foto/rekken-900.webp" width="900" height="1200" alt="Iemand rekt zich uit op een mat"><div>
    <h3>Yoga Stap voor Stap</h3><p class="wat">Een online videocursus.</p>
    <p class="prijs"><b>€ 57</b>één keer<span>Geen abonnement.</span></p>
    <a class="knop" href="product/yoga-stap-voor-stap.html">Bekijk de cursus</a></div></article>
-  <article class="plan"><span class="label">Online</span><img src="foto/mat-900.webp" width="900" height="1200" alt="Een opgerolde yogamat" loading="lazy"><div>
+  <article class="plan"><span class="label">Online</span><img src="foto/mat-900.webp" width="900" height="1200" alt="Een opgerolde yogamat"><div>
    <h3>Happy with Yoga</h3><p class="wat">Een online yoga-platform.</p>
    <p class="prijs"><b>€ 12,50</b>per maand<span>Tot je opzegt.</span></p>
    <a class="knop" href="product/happy-with-yoga.html">Bekijk de lessen</a></div></article>
-  <article class="plan"><span class="label">Online</span><img src="foto/wandelen-900.webp" width="900" height="1200" alt="Iemand wandelt buiten" loading="lazy"><div>
+  <article class="plan"><span class="label">Online</span><img src="foto/wandelen-900.webp" width="900" height="1200" alt="Iemand wandelt buiten"><div>
    <h3>Qigong en meditatie</h3><p class="wat">Een online videoworkshop.</p>
    <p class="prijs"><b>€ 79</b>één keer<span>Met het meditatiepakket. Geen abonnement.</span></p>
    <a class="knop" href="product/qigong-en-meditatie.html">Bekijk de workshop</a></div></article>
