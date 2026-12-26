@@ -321,7 +321,7 @@ img[src*="foto/zalm-"],img[src*="foto/kipbord-"],img[src*="foto/omelet-"],img[sr
 .w-uitklap{scroll-margin-top:80px}
 
 /* Kerstslinger onder de groene balk (script in drie.js, 1 dec t/m 6 jan) */
-.kerst-rand{background:var(--teal);height:50px;margin-top:-1px;position:relative;z-index:7;pointer-events:none}
+.kerst-rand{background:var(--teal);height:50px;margin-top:-1px;position:relative;z-index:5;pointer-events:none}
 .kerst{display:block;width:100%;height:46px;overflow:visible}
 .kerst .draad{fill:none;stroke:#0d2427;stroke-width:1.4}
 .kerst .lamp{animation:twinkel 3s ease-in-out infinite}
